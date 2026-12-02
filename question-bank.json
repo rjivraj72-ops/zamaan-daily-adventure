@@ -1,72 +1,72 @@
 {
-  "version": "2026-11-15",
-  "notes": "New set with Paris, Venice, Lisbon, Sorrento, family call and Algarve days, plus fresh Spanish words, money math and Granola Kid sales practice.",
+  "version": "2026-12-02",
+  "notes": "New set with Monaco, Barcelona, Granada, and Cordoba days, plus buyer care and movement practice. New Spanish words, money math, and Granola Kid examples.",
   "curriculum": [
     {
-      "name": "Paris Cafe Day",
+      "name": "Monaco Harbor Day",
       "brain": [
         {
           "title": "Find the pair",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
-              "text": "Eiffel Tower",
+              "text": "Boat",
               "pair": "pair-a"
             },
             {
-              "text": "Croissant",
+              "text": "Sun hat",
               "pair": "pair-b"
             },
             {
-              "text": "Paris",
+              "text": "Harbor",
               "pair": "pair-a"
             },
             {
-              "text": "Breakfast",
-              "pair": "pair-b"
-            }
-          ]
-        },
-        {
-          "title": "Find the pair",
-          "prompt": "Tap two cards that go together.",
-          "cards": [
-            {
-              "text": "Menu",
-              "pair": "pair-a"
-            },
-            {
-              "text": "Receipt",
-              "pair": "pair-b"
-            },
-            {
-              "text": "Order",
-              "pair": "pair-a"
-            },
-            {
-              "text": "Paid",
+              "text": "Bright sun",
               "pair": "pair-b"
             }
           ]
         },
         {
-          "title": "Find the pair",
+          "title": "Say it in Spanish",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
-              "text": "Map",
+              "text": "Hello",
               "pair": "pair-a"
             },
             {
-              "text": "Umbrella",
+              "text": "Thank you",
               "pair": "pair-b"
             },
             {
-              "text": "Directions",
+              "text": "Hola",
               "pair": "pair-a"
             },
             {
-              "text": "Rain",
+              "text": "Gracias",
+              "pair": "pair-b"
+            }
+          ]
+        },
+        {
+          "title": "Family match",
+          "prompt": "Tap two cards that go together.",
+          "cards": [
+            {
+              "text": "Keyaan",
+              "pair": "pair-a"
+            },
+            {
+              "text": "Cousin",
+              "pair": "pair-b"
+            },
+            {
+              "text": "Brother",
+              "pair": "pair-a"
+            },
+            {
+              "text": "Jasmine",
               "pair": "pair-b"
             }
           ]
@@ -74,52 +74,52 @@
       ],
       "life": [
         {
-          "title": "Order at a cafe",
-          "prompt": "Tap the steps in the right order.",
-          "steps": [
-            "Look at the menu",
-            "Tell the server your order",
-            "Say thank you"
-          ]
-        },
-        {
-          "title": "Read a map",
-          "prompt": "Tap the steps in the right order.",
-          "steps": [
-            "Find where you are",
-            "Find where you want to go",
-            "Follow the street names"
-          ]
-        },
-        {
           "title": "Pack a day bag",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Put in water",
-            "Add a snack",
+            "Check the weather",
+            "Pack water and a hat",
             "Zip the bag"
+          ]
+        },
+        {
+          "title": "Charge your phone",
+          "prompt": "Tap the steps in the right order.",
+          "steps": [
+            "Plug in the charger",
+            "Wait for the battery to fill",
+            "Unplug and pack it"
+          ]
+        },
+        {
+          "title": "Buy a ticket",
+          "prompt": "Tap the steps in the right order.",
+          "steps": [
+            "Look at the price",
+            "Pay the cashier",
+            "Keep the ticket safe"
           ]
         }
       ],
       "talk": [
-        "What would you order at a Paris cafe?",
-        "What is one thing you want to see in Paris?",
-        "How do you say thank you to a server?"
+        "What would you pack for a day at the harbor?",
+        "What boat would you like to see in Monaco?",
+        "How can you greet a new friend in Spanish?"
       ],
       "mini": {
         "sort": {
-          "title": "Cafe items",
+          "title": "Harbor walk",
           "prompt": "Tap the correct group.",
-          "instruction": "Find 2 things you can drink.",
+          "instruction": "Find 2 things for a sunny harbor walk.",
           "correct": [
-            "Tea",
-            "Water"
+            "Sun hat",
+            "Water bottle"
           ],
           "wrong": [
-            "Bread",
-            "Spoon"
+            "Snow boots",
+            "Wool scarf"
           ],
-          "success": "Nice! Tea and water are drinks."
+          "success": "Great packing choices!"
         },
         "pattern": {
           "title": "What comes next?",
@@ -131,88 +131,88 @@
           ],
           "answer": "blue",
           "choices": [
-            "Red",
-            "Green",
-            "Blue"
+            "blue",
+            "red",
+            "green"
           ]
         },
         "money": {
-          "title": "Cafe total",
-          "prompt": "Tea costs $3. A croissant costs $4. What is the total?",
-          "answer": "$7",
+          "title": "Postcards",
+          "prompt": "Postcards cost $2 each. You buy 5. How much is that?",
+          "answer": "$10",
           "choices": [
-            "$6",
-            "$7",
-            "$8"
+            "$8",
+            "$10",
+            "$12"
           ]
         }
       }
     },
     {
-      "name": "Venice Canal Day",
+      "name": "Barcelona Walk Day",
       "brain": [
         {
-          "title": "Find the pair",
+          "title": "Walk match",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
-              "text": "Gondola",
+              "text": "Sneakers",
               "pair": "pair-a"
             },
             {
-              "text": "Pizza",
+              "text": "Water bottle",
               "pair": "pair-b"
-            },
-            {
-              "text": "Canal",
-              "pair": "pair-a"
-            },
-            {
-              "text": "Cheese",
-              "pair": "pair-b"
-            }
-          ]
-        },
-        {
-          "title": "Find the pair",
-          "prompt": "Tap two cards that go together.",
-          "cards": [
-            {
-              "text": "Camera",
-              "pair": "pair-a"
-            },
-            {
-              "text": "Shoes",
-              "pair": "pair-b"
-            },
-            {
-              "text": "Photo",
-              "pair": "pair-a"
             },
             {
               "text": "Walking",
+              "pair": "pair-a"
+            },
+            {
+              "text": "Drink",
               "pair": "pair-b"
             }
           ]
         },
         {
-          "title": "Find the pair",
+          "title": "Business match",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
-              "text": "Ticket",
+              "text": "Sample",
               "pair": "pair-a"
             },
             {
-              "text": "Hat",
+              "text": "Thank-you card",
               "pair": "pair-b"
             },
             {
-              "text": "Boat ride",
+              "text": "Taste",
               "pair": "pair-a"
             },
             {
-              "text": "Sun",
+              "text": "Kind note",
+              "pair": "pair-b"
+            }
+          ]
+        },
+        {
+          "title": "Spanish match",
+          "prompt": "Tap two cards that go together.",
+          "cards": [
+            {
+              "text": "pan",
+              "pair": "pair-a"
+            },
+            {
+              "text": "water",
+              "pair": "pair-b"
+            },
+            {
+              "text": "bread",
+              "pair": "pair-a"
+            },
+            {
+              "text": "agua",
               "pair": "pair-b"
             }
           ]
@@ -220,52 +220,198 @@
       ],
       "life": [
         {
-          "title": "Take a boat ride",
+          "title": "Stretch after a walk",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Buy a ticket",
-            "Wait at the dock",
-            "Step on carefully"
+            "Slow down your steps",
+            "Stretch your legs",
+            "Drink some water"
           ]
         },
         {
-          "title": "Take a travel photo",
+          "title": "Ask for directions",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Look at the view",
-            "Hold the phone steady",
-            "Tap the button"
+            "Say excuse me",
+            "Ask where the place is",
+            "Say thank you"
           ]
         },
         {
-          "title": "Share a photo with family",
+          "title": "Send a photo to Mom",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Pick the best photo",
-            "Choose Mom or Dad",
-            "Press send"
+            "Pick your best photo",
+            "Write a short message",
+            "Tap send"
           ]
         }
       ],
       "talk": [
-        "What would you photograph in Venice?",
-        "How do you stay safe near water?",
-        "What would you tell Keyaan about a boat ride?"
+        "What would you like to see on a walk in Barcelona?",
+        "How do you ask for help in a polite way?",
+        "What snack gives you energy for a walk?"
       ],
       "mini": {
         "sort": {
-          "title": "On the water",
+          "title": "Walk day",
           "prompt": "Tap the correct group.",
-          "instruction": "Find 2 things that float.",
+          "instruction": "Find 2 good walking choices.",
           "correct": [
-            "Boat",
-            "Gondola"
+            "Comfy sneakers",
+            "Sunscreen"
           ],
           "wrong": [
-            "Bicycle",
-            "Train"
+            "Slippers only",
+            "Heavy winter coat"
           ],
-          "success": "Yes! Boats and gondolas float."
+          "success": "Ready to walk!"
+        },
+        "pattern": {
+          "title": "What comes next?",
+          "sequence": [
+            "step",
+            "rest",
+            "step",
+            "rest"
+          ],
+          "answer": "step",
+          "choices": [
+            "rest",
+            "jump",
+            "step"
+          ]
+        },
+        "money": {
+          "title": "Water bottles",
+          "prompt": "A water costs $2. You buy 3. How much is that?",
+          "answer": "$6",
+          "choices": [
+            "$5",
+            "$6",
+            "$7"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Granada Evening Day",
+      "brain": [
+        {
+          "title": "Evening match",
+          "prompt": "Tap two cards that go together.",
+          "cards": [
+            {
+              "text": "Moon",
+              "pair": "pair-a"
+            },
+            {
+              "text": "Lamp",
+              "pair": "pair-b"
+            },
+            {
+              "text": "Night",
+              "pair": "pair-a"
+            },
+            {
+              "text": "Light",
+              "pair": "pair-b"
+            }
+          ]
+        },
+        {
+          "title": "Friend match",
+          "prompt": "Tap two cards that go together.",
+          "cards": [
+            {
+              "text": "Harold",
+              "pair": "pair-a"
+            },
+            {
+              "text": "Dad",
+              "pair": "pair-b"
+            },
+            {
+              "text": "Friend",
+              "pair": "pair-a"
+            },
+            {
+              "text": "Parent",
+              "pair": "pair-b"
+            }
+          ]
+        },
+        {
+          "title": "Spanish match",
+          "prompt": "Tap two cards that go together.",
+          "cards": [
+            {
+              "text": "sol",
+              "pair": "pair-a"
+            },
+            {
+              "text": "sea",
+              "pair": "pair-b"
+            },
+            {
+              "text": "sun",
+              "pair": "pair-a"
+            },
+            {
+              "text": "mar",
+              "pair": "pair-b"
+            }
+          ]
+        }
+      ],
+      "life": [
+        {
+          "title": "Get ready for bed",
+          "prompt": "Tap the steps in the right order.",
+          "steps": [
+            "Brush your teeth",
+            "Set your alarm",
+            "Turn off the lights"
+          ]
+        },
+        {
+          "title": "Plan tomorrow",
+          "prompt": "Tap the steps in the right order.",
+          "steps": [
+            "Look at your calendar",
+            "Pick two main tasks",
+            "Put them on your list"
+          ]
+        },
+        {
+          "title": "Call a friend",
+          "prompt": "Tap the steps in the right order.",
+          "steps": [
+            "Say hello",
+            "Ask how the day went",
+            "Say goodbye kindly"
+          ]
+        }
+      ],
+      "talk": [
+        "What is a calm way to end your day?",
+        "What would you tell David about your week?",
+        "What would a Granada evening look like for you?"
+      ],
+      "mini": {
+        "sort": {
+          "title": "Evening choices",
+          "prompt": "Tap the correct group.",
+          "instruction": "Find 2 calm evening choices.",
+          "correct": [
+            "Soft music",
+            "Dim lights"
+          ],
+          "wrong": [
+            "Loud drums",
+            "Flashing lights"
+          ],
+          "success": "Calm and cozy!"
         },
         "pattern": {
           "title": "What comes next?",
@@ -277,88 +423,88 @@
           ],
           "answer": "gold",
           "choices": [
-            "Blue",
-            "Gold",
-            "Green"
+            "green",
+            "gold",
+            "blue"
           ]
         },
         "money": {
-          "title": "Boat tickets",
-          "prompt": "Two boat tickets cost $9 each. What is the total?",
-          "answer": "$18",
+          "title": "Evening snack",
+          "prompt": "A snack costs $4. You pay with $5. What is your change?",
+          "answer": "$1",
           "choices": [
-            "$16",
-            "$18",
-            "$19"
+            "$1",
+            "$2",
+            "$3"
           ]
         }
       }
     },
     {
-      "name": "Lisbon Tram Day",
+      "name": "Cordoba Courtyard Day",
       "brain": [
         {
-          "title": "Find the pair",
+          "title": "Garden match",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
-              "text": "Tram",
+              "text": "Flower",
               "pair": "pair-a"
             },
             {
-              "text": "Custard tart",
+              "text": "Fountain",
               "pair": "pair-b"
             },
             {
-              "text": "Rails",
+              "text": "Garden",
               "pair": "pair-a"
             },
             {
-              "text": "Dessert",
+              "text": "Water",
               "pair": "pair-b"
             }
           ]
         },
         {
-          "title": "Find the pair",
+          "title": "Sales match",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
-              "text": "Blue tiles",
+              "text": "Buyer",
               "pair": "pair-a"
             },
             {
-              "text": "Ocean",
+              "text": "Follow-up",
               "pair": "pair-b"
             },
             {
-              "text": "Wall art",
+              "text": "Order",
               "pair": "pair-a"
             },
             {
-              "text": "Boats",
+              "text": "Check in",
               "pair": "pair-b"
             }
           ]
         },
         {
-          "title": "Find the pair",
+          "title": "Spanish match",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
-              "text": "Clock",
+              "text": "puerta",
               "pair": "pair-a"
             },
             {
-              "text": "Key",
+              "text": "window",
               "pair": "pair-b"
             },
             {
-              "text": "Time",
+              "text": "door",
               "pair": "pair-a"
             },
             {
-              "text": "Door",
+              "text": "ventana",
               "pair": "pair-b"
             }
           ]
@@ -366,85 +512,85 @@
       ],
       "life": [
         {
-          "title": "Ride a tram",
+          "title": "Water a plant",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Wait at the stop",
-            "Tap your ticket",
-            "Hold on and sit"
+            "Fill a cup with water",
+            "Pour slowly on the soil",
+            "Put the cup away"
           ]
         },
         {
-          "title": "Check the time",
+          "title": "Write a follow-up email",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Look at the clock",
-            "Find the tram time",
-            "Leave a little early"
+            "Say hello to the buyer",
+            "Ask about the granola",
+            "Sign with your name"
           ]
         },
         {
-          "title": "Buy a small gift",
+          "title": "Clean up a table",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Pick a small gift",
-            "Ask the price",
-            "Pay and say thanks"
+            "Clear the dishes",
+            "Wipe the table",
+            "Wash your hands"
           ]
         }
       ],
       "talk": [
-        "What would you buy at a Lisbon market?",
-        "How do you stay calm on a busy tram?",
-        "Which travel memory makes you smile?"
+        "What would you enjoy in a quiet courtyard?",
+        "How do you follow up with a buyer politely?",
+        "What flower or color do you like most?"
       ],
       "mini": {
         "sort": {
-          "title": "Sweet treats",
+          "title": "Courtyard",
           "prompt": "Tap the correct group.",
-          "instruction": "Find 2 sweet foods.",
+          "instruction": "Find 2 things you might see in a garden.",
           "correct": [
-            "Custard tart",
-            "Cookie"
+            "Flowers",
+            "Fountain"
           ],
           "wrong": [
-            "Soup",
-            "Rice"
+            "Train tracks",
+            "Parking sign"
           ],
-          "success": "Great! Those are sweet treats."
+          "success": "A lovely garden!"
         },
         "pattern": {
           "title": "What comes next?",
           "sequence": [
-            "red",
-            "blue",
-            "red",
-            "blue"
+            "flower",
+            "leaf",
+            "flower",
+            "leaf"
           ],
-          "answer": "red",
+          "answer": "flower",
           "choices": [
-            "Red",
-            "Gold",
-            "Blue"
+            "leaf",
+            "rock",
+            "flower"
           ]
         },
         "money": {
-          "title": "Tart treats",
-          "prompt": "One custard tart costs $2. What do 3 tarts cost?",
-          "answer": "$6",
+          "title": "Garden plants",
+          "prompt": "A plant costs $6. You buy 2. How much is that?",
+          "answer": "$12",
           "choices": [
-            "$5",
-            "$6",
-            "$7"
+            "$10",
+            "$12",
+            "$14"
           ]
         }
       }
     },
     {
-      "name": "Sorrento Sales Day",
+      "name": "Buyer Care Day",
       "brain": [
         {
-          "title": "Find the pair",
+          "title": "Buyer match",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
@@ -466,45 +612,45 @@
           ]
         },
         {
-          "title": "Find the pair",
+          "title": "Pronoun match",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
-              "text": "Logo",
+              "text": "Zamaan",
               "pair": "pair-a"
             },
             {
-              "text": "Reorder",
+              "text": "Mom and Dad",
               "pair": "pair-b"
             },
             {
-              "text": "Brand",
+              "text": "I",
               "pair": "pair-a"
             },
             {
-              "text": "Buy again",
+              "text": "They",
               "pair": "pair-b"
             }
           ]
         },
         {
-          "title": "Find the pair",
+          "title": "Money match",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
-              "text": "Price tag",
+              "text": "$5 + $5",
               "pair": "pair-a"
             },
             {
-              "text": "Shelf",
+              "text": "$20 - $5",
               "pair": "pair-b"
             },
             {
-              "text": "Cost",
+              "text": "$10",
               "pair": "pair-a"
             },
             {
-              "text": "Store",
+              "text": "$15",
               "pair": "pair-b"
             }
           ]
@@ -512,254 +658,85 @@
       ],
       "life": [
         {
-          "title": "Send a sample",
+          "title": "Answer a buyer message",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Pack the sample",
-            "Add a note",
-            "Send it to the buyer"
+            "Read the message",
+            "Write a clear reply",
+            "Send it today"
           ]
         },
         {
-          "title": "Follow up kindly",
+          "title": "Pack a sample",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Say hello by name",
-            "Ask if they liked it",
-            "Offer to answer questions"
+            "Put in granola bags",
+            "Add a thank-you note",
+            "Close the box"
           ]
         },
         {
-          "title": "Set up a tasting",
+          "title": "Write down an order",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Set out the granola",
-            "Smile at visitors",
-            "Share the story"
+            "Write the buyer name",
+            "Write the number of bags",
+            "Write the delivery date"
           ]
         }
       ],
       "talk": [
-        "What makes Granola Kid special to you?",
-        "What can you write on a thank-you card to a buyer?",
-        "What would you ask a new buyer?"
+        "What does good buyer care look like?",
+        "What would you say to a happy customer?",
+        "How can you tell the Granola Kid story in one sentence?"
       ],
       "mini": {
         "sort": {
           "title": "Buyer care",
           "prompt": "Tap the correct group.",
-          "instruction": "Find 2 kind actions.",
+          "instruction": "Find 2 kind buyer actions.",
           "correct": [
             "Say thank you",
-            "Answer questions"
+            "Reply on time"
           ],
           "wrong": [
-            "Ignore emails",
-            "Forget the name"
+            "Ignore messages",
+            "Forget the order"
           ],
-          "success": "Yes! Kind actions help buyers."
+          "success": "Buyers feel cared for!"
         },
         "pattern": {
           "title": "What comes next?",
           "sequence": [
             "gold",
-            "green",
+            "blue",
             "gold",
-            "green",
+            "blue"
+          ],
+          "answer": "gold",
+          "choices": [
+            "blue",
+            "red",
             "gold"
-          ],
-          "answer": "green",
-          "choices": [
-            "Gold",
-            "Blue",
-            "Green"
           ]
         },
         "money": {
-          "title": "Bags sold",
-          "prompt": "You sell 5 bags for $6 each. What is the total?",
-          "answer": "$30",
+          "title": "Two bags",
+          "prompt": "A bag sells for $7. A buyer takes 2. How much is that?",
+          "answer": "$14",
           "choices": [
-            "$25",
-            "$30",
-            "$35"
+            "$12",
+            "$14",
+            "$16"
           ]
         }
       }
     },
     {
-      "name": "Family Call Day",
+      "name": "Movement Day",
       "brain": [
         {
-          "title": "Find the pair",
-          "prompt": "Tap two cards that go together.",
-          "cards": [
-            {
-              "text": "Mom",
-              "pair": "pair-a"
-            },
-            {
-              "text": "Dad",
-              "pair": "pair-b"
-            },
-            {
-              "text": "Mother",
-              "pair": "pair-a"
-            },
-            {
-              "text": "Father",
-              "pair": "pair-b"
-            }
-          ]
-        },
-        {
-          "title": "Find the pair",
-          "prompt": "Tap two cards that go together.",
-          "cards": [
-            {
-              "text": "Marcus",
-              "pair": "pair-a"
-            },
-            {
-              "text": "Keyaan",
-              "pair": "pair-b"
-            },
-            {
-              "text": "Cousin",
-              "pair": "pair-a"
-            },
-            {
-              "text": "Brother",
-              "pair": "pair-b"
-            }
-          ]
-        },
-        {
-          "title": "Find the pair",
-          "prompt": "Tap two cards that go together.",
-          "cards": [
-            {
-              "text": "Grandmother",
-              "pair": "pair-a"
-            },
-            {
-              "text": "David",
-              "pair": "pair-b"
-            },
-            {
-              "text": "Grandma",
-              "pair": "pair-a"
-            },
-            {
-              "text": "Friend",
-              "pair": "pair-b"
-            }
-          ]
-        }
-      ],
-      "life": [
-        {
-          "title": "Make a family call",
-          "prompt": "Tap the steps in the right order.",
-          "steps": [
-            "Pick a time",
-            "Call and say hello",
-            "Share one happy story"
-          ]
-        },
-        {
-          "title": "Thank someone for a gift",
-          "prompt": "Tap the steps in the right order.",
-          "steps": [
-            "Look at the gift",
-            "Smile at the giver",
-            "Say thank you"
-          ]
-        },
-        {
-          "title": "Help with dinner",
-          "prompt": "Tap the steps in the right order.",
-          "steps": [
-            "Ask what to do",
-            "Help set the table",
-            "Clear your plate"
-          ]
-        }
-      ],
-      "talk": [
-        "What happy news can you tell Mom today?",
-        "How do you say hello to a cousin?",
-        "What can you ask Dad about his day?"
-      ],
-      "mini": {
-        "sort": {
-          "title": "Family people",
-          "prompt": "Tap the correct group.",
-          "instruction": "Find 2 cousins.",
-          "correct": [
-            "Marcus",
-            "Jasmine"
-          ],
-          "wrong": [
-            "Harold",
-            "Aaron"
-          ],
-          "success": "Right! Marcus and Jasmine are cousins."
-        },
-        "pattern": {
-          "title": "What comes next?",
-          "sequence": [
-            "mom",
-            "dad",
-            "mom",
-            "dad"
-          ],
-          "answer": "mom",
-          "choices": [
-            "Dad",
-            "Mom",
-            "Keyaan"
-          ]
-        },
-        "money": {
-          "title": "Pizza change",
-          "prompt": "Dad pays $20 for pizza that costs $14. How much change?",
-          "answer": "$6",
-          "choices": [
-            "$5",
-            "$7",
-            "$6"
-          ]
-        }
-      }
-    },
-    {
-      "name": "Algarve Beach Day",
-      "brain": [
-        {
-          "title": "Find the pair",
-          "prompt": "Tap two cards that go together.",
-          "cards": [
-            {
-              "text": "Sand",
-              "pair": "pair-a"
-            },
-            {
-              "text": "Sunscreen",
-              "pair": "pair-b"
-            },
-            {
-              "text": "Beach",
-              "pair": "pair-a"
-            },
-            {
-              "text": "Sun",
-              "pair": "pair-b"
-            }
-          ]
-        },
-        {
-          "title": "Find the pair",
+          "title": "Move match",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
@@ -767,37 +744,59 @@
               "pair": "pair-a"
             },
             {
-              "text": "Water bottle",
+              "text": "Squat",
               "pair": "pair-b"
             },
             {
-              "text": "Warm up",
+              "text": "Reach up",
               "pair": "pair-a"
             },
             {
-              "text": "Drink",
+              "text": "Bend knees",
               "pair": "pair-b"
             }
           ]
         },
         {
-          "title": "Find the pair",
+          "title": "Spanish match",
           "prompt": "Tap two cards that go together.",
           "cards": [
             {
-              "text": "Sneakers",
+              "text": "correr",
               "pair": "pair-a"
             },
             {
-              "text": "Towel",
+              "text": "jump",
               "pair": "pair-b"
             },
             {
-              "text": "Walking",
+              "text": "run",
               "pair": "pair-a"
             },
             {
-              "text": "Dry",
+              "text": "saltar",
+              "pair": "pair-b"
+            }
+          ]
+        },
+        {
+          "title": "Family match",
+          "prompt": "Tap two cards that go together.",
+          "cards": [
+            {
+              "text": "Grandma",
+              "pair": "pair-a"
+            },
+            {
+              "text": "Dad",
+              "pair": "pair-b"
+            },
+            {
+              "text": "Abuela",
+              "pair": "pair-a"
+            },
+            {
+              "text": "Papa",
               "pair": "pair-b"
             }
           ]
@@ -805,77 +804,76 @@
       ],
       "life": [
         {
-          "title": "Get ready to exercise",
+          "title": "Warm up",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Put on sneakers",
-            "Fill your water bottle",
-            "Stretch your arms and legs"
+            "March in place",
+            "Roll your shoulders",
+            "Start your workout"
           ]
         },
         {
           "title": "Cool down",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Slow your walk",
-            "Drink water",
-            "Sit and rest"
+            "Slow your pace",
+            "Stretch your arms and legs",
+            "Drink water"
           ]
         },
         {
-          "title": "Pack a beach bag",
+          "title": "Plan a workout with Harold",
           "prompt": "Tap the steps in the right order.",
           "steps": [
-            "Pack a towel",
-            "Add sunscreen",
-            "Bring a hat"
+            "Pick a time",
+            "Choose two moves",
+            "Text Harold the plan"
           ]
         }
       ],
       "talk": [
-        "What exercise feels good at the beach?",
-        "How can Harold join you for a stretch?",
-        "What can you do to feel strong today?"
+        "What move makes you feel strong?",
+        "How can Keyaan join your workout?",
+        "How do you feel after you exercise?"
       ],
       "mini": {
         "sort": {
-          "title": "Sun day",
+          "title": "Ways to move",
           "prompt": "Tap the correct group.",
-          "instruction": "Find 2 things for sun.",
+          "instruction": "Find 2 ways to move your body.",
           "correct": [
-            "Hat",
-            "Sunscreen"
+            "Dance",
+            "Swim"
           ],
           "wrong": [
-            "Scarf",
-            "Boots"
+            "Nap",
+            "Watch TV"
           ],
-          "success": "Good job! Those help in the sun."
+          "success": "Great moves!"
         },
         "pattern": {
           "title": "What comes next?",
           "sequence": [
-            "red",
-            "gold",
-            "red",
-            "gold",
-            "red"
+            "jump",
+            "clap",
+            "jump",
+            "clap"
           ],
-          "answer": "gold",
+          "answer": "jump",
           "choices": [
-            "Red",
-            "Green",
-            "Gold"
+            "clap",
+            "spin",
+            "jump"
           ]
         },
         "money": {
-          "title": "Beach hat",
-          "prompt": "A hat costs $15. You have $20. How much is left?",
-          "answer": "$5",
+          "title": "Yoga class",
+          "prompt": "A yoga class costs $9. You take 2 classes. How much is that?",
+          "answer": "$18",
           "choices": [
-            "$4",
-            "$6",
-            "$5"
+            "$16",
+            "$18",
+            "$19"
           ]
         }
       }
@@ -884,175 +882,175 @@
   "languageDecks": [
     [
       {
-        "english": "Table",
-        "spanish": "mesa",
+        "english": "Bread",
+        "spanish": "pan",
         "choices": [
-          "mesa",
-          "silla",
-          "libro"
+          "pan",
+          "agua",
+          "queso"
         ]
       },
       {
-        "english": "Chair",
-        "spanish": "silla",
+        "english": "Water",
+        "spanish": "agua",
         "choices": [
-          "mesa",
-          "silla",
-          "libro"
+          "leche",
+          "agua",
+          "sol"
         ]
       },
       {
-        "english": "Book",
-        "spanish": "libro",
+        "english": "Cheese",
+        "spanish": "queso",
         "choices": [
-          "silla",
-          "mesa",
-          "libro"
+          "casa",
+          "mar",
+          "queso"
         ]
       }
     ],
     [
       {
-        "english": "Coffee",
-        "spanish": "cafe",
+        "english": "Suitcase",
+        "spanish": "maleta",
         "choices": [
-          "te",
-          "cafe",
-          "mapa"
+          "boleto",
+          "maleta",
+          "avion"
         ]
       },
       {
-        "english": "Tea",
-        "spanish": "te",
+        "english": "Ticket",
+        "spanish": "boleto",
         "choices": [
-          "te",
-          "mapa",
-          "cafe"
+          "boleto",
+          "puerta",
+          "plato"
         ]
       },
       {
-        "english": "Map",
-        "spanish": "mapa",
+        "english": "Airplane",
+        "spanish": "avion",
         "choices": [
-          "cafe",
-          "te",
-          "mapa"
+          "barco",
+          "hotel",
+          "avion"
         ]
       }
     ],
     [
       {
-        "english": "Train",
-        "spanish": "tren",
+        "english": "Door",
+        "spanish": "puerta",
         "choices": [
-          "calle",
-          "playa",
-          "tren"
+          "vaso",
+          "ventana",
+          "puerta"
         ]
       },
       {
-        "english": "Street",
-        "spanish": "calle",
+        "english": "Window",
+        "spanish": "ventana",
         "choices": [
-          "tren",
-          "calle",
-          "playa"
+          "ventana",
+          "casa",
+          "sol"
         ]
       },
       {
-        "english": "Beach",
-        "spanish": "playa",
+        "english": "House",
+        "spanish": "casa",
         "choices": [
-          "playa",
-          "tren",
-          "calle"
+          "puerta",
+          "casa",
+          "rio"
         ]
       }
     ],
     [
       {
-        "english": "Moon",
-        "spanish": "luna",
+        "english": "Sun",
+        "spanish": "sol",
         "choices": [
-          "flor",
-          "luna",
-          "reloj"
+          "mar",
+          "sol",
+          "rio"
         ]
       },
       {
-        "english": "Flower",
-        "spanish": "flor",
+        "english": "Sea",
+        "spanish": "mar",
         "choices": [
-          "flor",
-          "reloj",
-          "luna"
+          "pan",
+          "queso",
+          "mar"
         ]
       },
       {
-        "english": "Clock",
-        "spanish": "reloj",
+        "english": "River",
+        "spanish": "rio",
         "choices": [
-          "luna",
-          "flor",
-          "reloj"
+          "rio",
+          "agua",
+          "casa"
         ]
       }
     ],
     [
       {
-        "english": "Bag",
-        "spanish": "bolsa",
+        "english": "Plate",
+        "spanish": "plato",
         "choices": [
-          "llave",
-          "tienda",
-          "bolsa"
+          "cuchara",
+          "plato",
+          "queso"
         ]
       },
       {
-        "english": "Key",
-        "spanish": "llave",
+        "english": "Glass",
+        "spanish": "vaso",
         "choices": [
-          "llave",
-          "bolsa",
-          "tienda"
+          "vaso",
+          "leche",
+          "pan"
         ]
       },
       {
-        "english": "Store",
-        "spanish": "tienda",
+        "english": "Spoon",
+        "spanish": "cuchara",
         "choices": [
-          "bolsa",
-          "tienda",
-          "llave"
+          "plato",
+          "vaso",
+          "cuchara"
         ]
       }
     ],
     [
       {
-        "english": "Gift",
-        "spanish": "regalo",
+        "english": "Friend",
+        "spanish": "amigo",
         "choices": [
-          "foto",
-          "regalo",
-          "mercado"
+          "familia",
+          "amigo",
+          "abuela"
         ]
       },
       {
-        "english": "Photo",
-        "spanish": "foto",
+        "english": "Family",
+        "spanish": "familia",
         "choices": [
-          "mercado",
-          "regalo",
-          "foto"
+          "amigo",
+          "abuela",
+          "familia"
         ]
       },
       {
-        "english": "Market",
-        "spanish": "mercado",
+        "english": "Grandmother",
+        "spanish": "abuela",
         "choices": [
-          "mercado",
-          "foto",
-          "regalo"
+          "abuela",
+          "familia",
+          "amigo"
         ]
       }
     ]
@@ -1060,293 +1058,303 @@
   "moneyMathDecks": [
     [
       {
-        "title": "Granola bags",
-        "prompt": "4 bags cost $5 each. What is the total?",
-        "answer": "$20",
+        "title": "Sample packs",
+        "prompt": "A sample pack costs $5. You make 3. How much is that?",
+        "answer": "$15",
         "choices": [
+          "$12",
           "$15",
-          "$20",
-          "$25"
+          "$18"
         ]
       },
       {
-        "title": "Price drop",
-        "prompt": "A box was $18. Now it costs $7 less. New price?",
+        "title": "Change",
+        "prompt": "A pack costs $9. You pay $20. What is your change?",
         "answer": "$11",
         "choices": [
           "$11",
-          "$12",
-          "$10"
+          "$10",
+          "$12"
         ]
       },
       {
-        "title": "Sample boxes",
-        "prompt": "3 sample boxes cost $6 each. What is the total?",
-        "answer": "$18",
-        "choices": [
-          "$16",
-          "$17",
-          "$18"
-        ]
-      }
-    ],
-    [
-      {
-        "title": "Table supplies",
-        "prompt": "Signs cost $9. Cups cost $6. What is the total?",
-        "answer": "$15",
-        "choices": [
-          "$14",
-          "$15",
-          "$16"
-        ]
-      },
-      {
-        "title": "Store order",
-        "prompt": "A store buys 6 bags at $7 each. Total?",
-        "answer": "$42",
-        "choices": [
-          "$42",
-          "$36",
-          "$48"
-        ]
-      },
-      {
-        "title": "Money left",
-        "prompt": "You have $30. You spend $12. How much is left?",
-        "answer": "$18",
-        "choices": [
-          "$17",
-          "$19",
-          "$18"
-        ]
-      }
-    ],
-    [
-      {
-        "title": "Sales so far",
-        "prompt": "You sold $25 on Monday and $10 on Tuesday. Total?",
-        "answer": "$35",
-        "choices": [
-          "$30",
-          "$35",
-          "$40"
-        ]
-      },
-      {
-        "title": "Snack packs",
-        "prompt": "8 snack packs cost $3 each. Total?",
+        "title": "Buyer order",
+        "prompt": "A buyer orders 6 bags at $4 each. What is the total?",
         "answer": "$24",
-        "choices": [
-          "$21",
-          "$27",
-          "$24"
-        ]
-      },
-      {
-        "title": "Spending plan",
-        "prompt": "You have $50 and spend $20. How much is left?",
-        "answer": "$30",
-        "choices": [
-          "$30",
-          "$20",
-          "$40"
-        ]
-      }
-    ],
-    [
-      {
-        "title": "Buyer costs",
-        "prompt": "Shipping is $14. Boxes are $8. Total?",
-        "answer": "$22",
         "choices": [
           "$20",
           "$22",
           "$24"
         ]
-      },
-      {
-        "title": "Five bags",
-        "prompt": "5 bags cost $9 each. What is the total?",
-        "answer": "$45",
-        "choices": [
-          "$40",
-          "$54",
-          "$45"
-        ]
-      },
-      {
-        "title": "Savings",
-        "prompt": "You have $40 and spend $15. How much is left?",
-        "answer": "$25",
-        "choices": [
-          "$25",
-          "$30",
-          "$35"
-        ]
       }
     ],
     [
       {
-        "title": "Three orders",
-        "prompt": "3 orders are $12 each. What is the total?",
-        "answer": "$36",
+        "title": "Cafe snack",
+        "prompt": "A snack is $7 and a drink is $3. What is the total?",
+        "answer": "$10",
         "choices": [
-          "$33",
-          "$36",
-          "$39"
+          "$9",
+          "$10",
+          "$11"
         ]
       },
       {
-        "title": "Gift card",
-        "prompt": "A card has $60. You use $25. How much is left?",
-        "answer": "$35",
-        "choices": [
-          "$45",
-          "$35",
-          "$25"
-        ]
-      },
-      {
-        "title": "Two buyers",
-        "prompt": "Each buyer pays $16. Two buyers pay how much?",
-        "answer": "$32",
+        "title": "Bulk bags",
+        "prompt": "10 bags cost $3 each. What is the total?",
+        "answer": "$30",
         "choices": [
           "$30",
-          "$34",
+          "$13",
+          "$33"
+        ]
+      },
+      {
+        "title": "Spending plan",
+        "prompt": "You have $50 and spend $18. How much is left?",
+        "answer": "$32",
+        "choices": [
+          "$28",
+          "$38",
           "$32"
         ]
       }
     ],
     [
       {
-        "title": "Big order",
-        "prompt": "10 bags cost $5 each. What is the total?",
-        "answer": "$50",
+        "title": "Tram tickets",
+        "prompt": "A ticket costs $2. You buy 4. What is the total?",
+        "answer": "$8",
         "choices": [
-          "$45",
-          "$50",
-          "$55"
+          "$6",
+          "$8",
+          "$10"
         ]
       },
       {
-        "title": "Budget",
-        "prompt": "You have $100 and spend $40. How much is left?",
+        "title": "Gelato treat",
+        "prompt": "Gelato is $4 and a drink is $5. What is the total?",
+        "answer": "$9",
+        "choices": [
+          "$9",
+          "$8",
+          "$10"
+        ]
+      },
+      {
+        "title": "Case price",
+        "prompt": "A case of 12 bags costs $60. What is the price per bag?",
+        "answer": "$5",
+        "choices": [
+          "$4",
+          "$6",
+          "$5"
+        ]
+      }
+    ],
+    [
+      {
+        "title": "Coupon",
+        "prompt": "An order is $40. A coupon takes off $6. What do you pay?",
+        "answer": "$34",
+        "choices": [
+          "$34",
+          "$36",
+          "$46"
+        ]
+      },
+      {
+        "title": "Market table",
+        "prompt": "You sell 8 bags at $6 each. What is the total?",
+        "answer": "$48",
+        "choices": [
+          "$42",
+          "$48",
+          "$54"
+        ]
+      },
+      {
+        "title": "Sharing",
+        "prompt": "Share $30 evenly among 3 friends. How much does each get?",
+        "answer": "$10",
+        "choices": [
+          "$12",
+          "$9",
+          "$10"
+        ]
+      }
+    ],
+    [
+      {
+        "title": "Weekend sales",
+        "prompt": "Saturday sales were $25. Sunday sales were $35. What is the total?",
         "answer": "$60",
         "choices": [
-          "$50",
-          "$70",
-          "$60"
+          "$55",
+          "$60",
+          "$65"
         ]
       },
       {
-        "title": "Market stand",
-        "prompt": "Buy items for $7, $8 and $5. What is the total?",
+        "title": "Pens",
+        "prompt": "Pens cost $2 each. You buy 7. What is the total?",
+        "answer": "$14",
+        "choices": [
+          "$14",
+          "$12",
+          "$16"
+        ]
+      },
+      {
+        "title": "Budget left",
+        "prompt": "Your budget is $100. You spend $45. How much is left?",
+        "answer": "$55",
+        "choices": [
+          "$65",
+          "$45",
+          "$55"
+        ]
+      }
+    ],
+    [
+      {
+        "title": "Marketing supplies",
+        "prompt": "Flyers cost $12 and stickers cost $8. What is the total?",
         "answer": "$20",
         "choices": [
-          "$20",
           "$18",
+          "$20",
           "$22"
+        ]
+      },
+      {
+        "title": "Jars",
+        "prompt": "You buy 4 jars at $9 each. What is the total?",
+        "answer": "$36",
+        "choices": [
+          "$36",
+          "$32",
+          "$40"
+        ]
+      },
+      {
+        "title": "Saving plan",
+        "prompt": "You save $15 a week for 3 weeks. How much is that?",
+        "answer": "$45",
+        "choices": [
+          "$30",
+          "$40",
+          "$45"
         ]
       }
     ]
   ],
   "businessPracticeDecks": [
     {
-      "title": "Thank-you card",
-      "prompt": "A buyer ordered 24 bags. What can you write on a card?",
-      "answer": "Thank you for your order. We appreciate you.",
+      "title": "First order thanks",
+      "prompt": "A buyer's first order arrives. What is a kind message?",
+      "answer": "Thank you! I hope your customers love it.",
       "choices": [
-        "Thank you for your order. We appreciate you.",
-        "Please send more money.",
-        "Do not email me again."
+        "Order sent. No more questions.",
+        "Thank you! I hope your customers love it.",
+        "Please do not message me."
       ]
     },
     {
-      "title": "Ingredient question",
-      "prompt": "A new buyer asks what is in the granola. What do you do?",
-      "answer": "Share the ingredient list",
+      "title": "Price list",
+      "prompt": "A store asks for prices. What do you send?",
+      "answer": "A clear price list by bag size",
       "choices": [
-        "Say it is a secret",
-        "Share the ingredient list",
-        "Change the subject"
+        "A clear price list by bag size",
+        "A blank page",
+        "A photo of a tree"
       ]
     },
     {
-      "title": "Story caption",
-      "prompt": "Which post caption tells a story?",
-      "answer": "Our granola started at a family table.",
+      "title": "Reorder",
+      "prompt": "A buyer says the bags sold fast. What is a good next step?",
+      "answer": "Ask if they want to reorder",
       "choices": [
-        "Buy now buy now buy now.",
-        "Granola.",
-        "Our granola started at a family table."
+        "Say nothing",
+        "Hide the price",
+        "Ask if they want to reorder"
       ]
     },
     {
-      "title": "Quiet buyer",
-      "prompt": "A buyer has not answered in a week. What is a kind follow-up?",
-      "answer": "Hi Sam, just checking if you had any questions.",
+      "title": "Delivery date",
+      "prompt": "A buyer asks for a delivery date. What do you do first?",
+      "answer": "Check with the co-packer, then reply",
       "choices": [
-        "Why did you ignore me?",
-        "Hi Sam, just checking if you had any questions.",
-        "Answer me today."
+        "Guess a date",
+        "Check with the co-packer, then reply",
+        "Wait until they ask again"
       ]
     },
     {
-      "title": "Late order",
-      "prompt": "The co-packer is two days late. What do you tell the buyer?",
-      "answer": "Share the new date and thank them for waiting.",
+      "title": "Customer photo",
+      "prompt": "A store shares a photo of your granola. What is a good reply?",
+      "answer": "Say thank you and ask to repost it",
       "choices": [
-        "Say nothing.",
-        "Blame the buyer.",
-        "Share the new date and thank them for waiting."
+        "Say thank you and ask to repost it",
+        "Ask them to delete it",
+        "Do not reply"
       ]
     },
     {
-      "title": "Sample pack",
-      "prompt": "What should a sample pack include?",
-      "answer": "Granola, a note, and contact info",
+      "title": "Price concern",
+      "prompt": "A buyer says the price feels high. What is a calm reply?",
+      "answer": "Thanks for telling me. Here is what makes it special.",
       "choices": [
-        "Only a bill",
-        "Nothing",
-        "Granola, a note, and contact info"
+        "That is the price.",
+        "You are wrong.",
+        "Thanks for telling me. Here is what makes it special."
       ]
     },
     {
-      "title": "Who makes it",
-      "prompt": "Who makes the granola for Granola Kid?",
-      "answer": "The co-packer",
+      "title": "After the meeting",
+      "prompt": "What helps a buyer remember you after a meeting?",
+      "answer": "A short follow-up with your name and number",
       "choices": [
-        "The co-packer",
-        "The buyer",
-        "The delivery driver"
+        "A short follow-up with your name and number",
+        "No message at all",
+        "A long message with no details"
       ]
     },
     {
-      "title": "Next step",
-      "prompt": "A buyer likes the oat flavor. What is a good next step?",
-      "answer": "Ask if they want to order more",
+      "title": "Brand story",
+      "prompt": "Which line tells the Granola Kid story?",
+      "answer": "Crunchy granola made to fuel happy days.",
       "choices": [
-        "Stop talking",
-        "Raise the price right away",
-        "Ask if they want to order more"
+        "Granola is food.",
+        "Buy now or else.",
+        "Crunchy granola made to fuel happy days."
+      ]
+    },
+    {
+      "title": "Tasting table",
+      "prompt": "You set up a tasting table at a store. What helps most?",
+      "answer": "Small cups and a friendly smile",
+      "choices": [
+        "Locked boxes",
+        "Small cups and a friendly smile",
+        "Looking at your phone"
       ]
     }
   ],
   "pronounPracticeDecks": [
     {
-      "title": "Mom and Dad",
-      "prompt": "Mom and Dad are cooking. ___ are happy. Which word fits?",
-      "answer": "They",
+      "title": "We",
+      "prompt": "Keyaan and I are brothers. ___ like to run. Which word fits?",
+      "answer": "We",
       "choices": [
         "He",
-        "She",
-        "They"
+        "We",
+        "She"
       ]
     },
     {
-      "title": "Jasmine",
-      "prompt": "Jasmine is my cousin. ___ is fun. Which word fits?",
+      "title": "She",
+      "prompt": "Grandma called. ___ sounds happy. Which word fits?",
       "answer": "She",
       "choices": [
         "She",
@@ -1355,63 +1363,73 @@
       ]
     },
     {
-      "title": "Marcus",
-      "prompt": "Marcus lives in a big city. What can Zamaan say?",
-      "answer": "He lives in a big city.",
+      "title": "His",
+      "prompt": "Aaron left a hat. It is ___ hat. Which word fits?",
+      "answer": "his",
       "choices": [
-        "She lives in a big city.",
-        "He lives in a big city.",
-        "I lives in a big city."
+        "her",
+        "our",
+        "his"
       ]
     },
     {
-      "title": "Keyaan and me",
-      "prompt": "Zamaan and Keyaan play catch. What can Zamaan say?",
-      "answer": "We play catch.",
+      "title": "They",
+      "prompt": "Marcus and Jasmine are cousins. ___ live far away. Which word fits?",
+      "answer": "They",
       "choices": [
-        "He play catch.",
-        "They play catch.",
-        "We play catch."
+        "She",
+        "They",
+        "He"
       ]
     },
     {
-      "title": "Dad's mother",
-      "prompt": "Who is Dad's mother to Zamaan?",
-      "answer": "Grandmother",
+      "title": "She",
+      "prompt": "Mom gave me a ride. ___ drove carefully. Which word fits?",
+      "answer": "She",
+      "choices": [
+        "She",
+        "He",
+        "We"
+      ]
+    },
+    {
+      "title": "Her",
+      "prompt": "That bag is Mom's. It is ___ bag. Which word fits?",
+      "answer": "her",
+      "choices": [
+        "his",
+        "our",
+        "her"
+      ]
+    },
+    {
+      "title": "You",
+      "prompt": "Zamaan is talking to David. What word can he use for David?",
+      "answer": "you",
+      "choices": [
+        "he",
+        "you",
+        "they"
+      ]
+    },
+    {
+      "title": "Cousin",
+      "prompt": "Who is Mom's sister's daughter to Zamaan?",
+      "answer": "Cousin",
       "choices": [
         "Cousin",
-        "Grandmother",
-        "Brother"
+        "Brother",
+        "Grandmother"
       ]
     },
     {
-      "title": "A grandma gift",
-      "prompt": "Thank you for ___ gift, Grandma. Which word fits?",
-      "answer": "your",
+      "title": "My",
+      "prompt": "The gift is for Zamaan. He says: It is ___ gift. Which word fits?",
+      "answer": "my",
       "choices": [
-        "my",
-        "their",
-        "your"
-      ]
-    },
-    {
-      "title": "Three friends",
-      "prompt": "Harold, Aaron, and David are coming. What can Zamaan say?",
-      "answer": "They are my friends.",
-      "choices": [
-        "He is my friend.",
-        "They are my friends.",
-        "She is my friend."
-      ]
-    },
-    {
-      "title": "Asking Dad",
-      "prompt": "Zamaan needs help. What can he ask Dad?",
-      "answer": "Can you help me?",
-      "choices": [
-        "Can me help you?",
-        "Can help you me?",
-        "Can you help me?"
+        "your",
+        "our",
+        "my"
       ]
     }
   ]
