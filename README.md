@@ -77,7 +77,7 @@ The last Extra Path step helps Zamaan practise a 2-3 minute pitch for The Granol
 - He can switch between the three at any time with the buttons at the top of the card.
 - Recordings stay on the phone only for that visit. They are not uploaded or synced.
 - Each practice is logged as `Pitch Practice` for the caregiver report.
-- To change the pitch, the speech or the questions, edit `pitchParts`, `pitchSpeech` (his story) and `pitchMeetingQuestions` near the top of `app.js`. Voice clip scripts are in `elevenlabs-pitch-lines.txt`.
+- To change the pitch, the speech or the questions, edit `pitchParts`, `pitchSpeech` (his story) and `pitchMeetingQuestions` near the top of `app.js`. Its Arthur voice clips are `audio/personality/pitch-*.mp3`; their scripts are in `elevenlabs-pitch-lines.txt`.
 
 ### Releasing a code change
 
