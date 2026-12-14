@@ -437,7 +437,7 @@ function getCoachSteps(card) {
 }
 
 // ---------- Pitch Practice: The Granola Kid ----------
-// Zamaan's 2-3 minute pitch, cut from his Summit speech and kept in his own words.
+// Zamaan's 2-3 minute pitch, cut from his story and kept in his own words.
 // Each piece of text is shown on its own line with a pause mark after it, matching the
 // pauses in his speech. The voice clips are optional: if a file is missing, the app plays
 // a general Granola Kid coach line instead.
@@ -457,7 +457,6 @@ const pitchParts = [
     title: "How it started",
     coach: "Now tell them how The Granola Kid started.",
     lines: [
-      "After high school, I wanted to find something meaningful to do.",
       "During COVID, I began baking bread at home.",
       "Around that time, my mom needed granola, so I decided to try making it.",
       "My brother Keyaan ate the granola as part of his training.",
@@ -510,7 +509,7 @@ const pitchParts = [
 ];
 
 // After the full pitch, Coach pretends to be the person Zamaan met and asks follow-up questions.
-// Every suggested answer comes from Zamaan's speech.
+// Every suggested answer comes from Zamaan's story.
 const pitchMeetingQuestions = [
   { coach: "How did you start The Granola Kid?", say: "During COVID, my mom needed granola, so I decided to try making it.", voiceFile: "audio/personality/pitch-q-start.mp3" },
   { coach: "Who came up with the name?", say: "My brother Keyaan came up with the name The Granola Kid.", voiceFile: "audio/personality/pitch-q-name.mp3" },
@@ -520,18 +519,17 @@ const pitchMeetingQuestions = [
   { coach: "What do you want to do next?", say: "I want to keep growing my business and reaching more stores.", voiceFile: "audio/personality/pitch-q-next.mp3" }
 ];
 
-// Zamaan's full Summit speech (Sept 17), in his words. Each inner list is one paragraph;
+// Zamaan's full story, in his own words. Each inner list is one paragraph;
 // the app shows a pause mark between the pieces, matching the gaps in his original speech.
 const pitchSpeech = [
   {
     "heading": "Hello",
     "paragraphs": [
       [
-        "Hello Everyone,"
+        "Hello,"
       ],
       [
-        "My name is Zamaan Jivraj, but many people know me as The Granola Kid!",
-        "I am very happy to be here with you today at this Summit."
+        "My name is Zamaan Jivraj, but many people know me as The Granola Kid!"
       ],
       [
         "I was born with Down syndrome, and my journey has had many challenges, but also many joys.",
@@ -541,39 +539,9 @@ const pitchSpeech = [
     ]
   },
   {
-    "heading": "School and Hard Work",
-    "paragraphs": [
-      [
-        "For me,",
-        "school was not easy.",
-        "My teachers did not always make it simple for me.",
-        "Many times, I felt like I was on my own.",
-        "But my mom was always there for me!"
-      ],
-      [
-        "Every evening after school, she would sit at the table with me, and we would go through the lessons together.",
-        "She taught me the material step by step.",
-        "It took patience, and a lot of extra hours, but we kept going."
-      ],
-      [
-        "When it came time for tests and exams, I wrote them on my own.",
-        "I even wrote the provincial exams for math and English by myself.",
-        "That was a very proud moment for me."
-      ],
-      [
-        "In the end,",
-        "I earned my Dogwood diploma!",
-        "It wasn't easy, but I did it.",
-        "That diploma is proof that with hard work and support at home,",
-        "big goals can be achieved!"
-      ]
-    ]
-  },
-  {
     "heading": "Starting The Granola Kid",
     "paragraphs": [
       [
-        "After high school, I wanted to find something meaningful to do.",
         "During COVID, I began baking bread at home.",
         "Around that time, my mom needed granola, so I decided to try making it."
       ],
@@ -626,29 +594,7 @@ const pitchSpeech = [
         "More recently, The Granola Kid was recognized as a finalist in the Untapped Awards for being an inclusive business."
       ],
       [
-        "Each of these moments showed me that people value not only the product I make, but also the message of possibility behind it"
-      ]
-    ]
-  },
-  {
-    "heading": "A Message to Families",
-    "paragraphs": [
-      [
-        "To the families here today, I want to say this:",
-        "never give up on your child!"
-      ],
-      [
-        "Sometimes the school system will not make it easy.",
-        "Sometimes the supports will not be there.",
-        "But with hard work, love, and belief,",
-        "so much is possible!"
-      ],
-      [
-        "Your child may have to work harder than others,",
-        "but they are capable!",
-        "They can write their exams, they can graduate,",
-        "they can find joy,",
-        "and they can even create opportunities for themselves!"
+        "Each of these moments showed me that people value not only the product I make, but also the message of possibility behind it."
       ]
     ]
   },
@@ -670,7 +616,7 @@ const pitchSpeech = [
     "heading": "In Closing",
     "paragraphs": [
       [
-        "Thank you so much for inviting me to speak today. Thank you for listening to my story."
+        "Thank you for listening to my story."
       ],
       [
         "I want to leave you with this thought: having Down syndrome is not what defines me. What defines me is my determination, my hard work, and my dream to make a difference."
@@ -3383,7 +3329,7 @@ function buildPitchModeSwitch(mode) {
   const option = (id, label) => `<button class="pitch-mode ${mode === id ? "selected" : ""}" data-pitch-action="mode-${id}" aria-pressed="${mode === id}">${label}</button>`;
   return `
     <div class="pitch-mode-switch" role="group" aria-label="Pitch practice type">
-      ${option("read", "Speech")}
+      ${option("read", "My story")}
       ${option("part", "One part")}
       ${option("full", "Full pitch")}
     </div>`;
@@ -3400,9 +3346,9 @@ function buildPitchMarkup() {
 
   if (mode === "read") {
     return `
-      ${header("Read my speech")}
+      ${header("Read my story")}
       ${buildPitchModeSwitch(mode)}
-      <p class="pitch-coach">This is the speech you gave at the Summit. Read it to remember your story. Your pitch comes from it.</p>
+      <p class="pitch-coach">This is your story, in your own words. Read it to remember it. Your pitch comes from it.</p>
       ${buildSpeechMarkup()}
       <div class="pitch-actions">
         <button class="tile pitch-primary" data-pitch-action="read-done">I read it!</button>
@@ -3523,8 +3469,8 @@ function attachPitchHandlers() {
       }
 
       if (action === "read-done") {
-        logLearningAttempt("Pitch Practice", "Read my speech", "Read the Summit speech", "Read speech", "Summit speech", true, {
-          card: "Read my speech"
+        logLearningAttempt("Pitch Practice", "Read my story", "Read my story", "Read story", "My story", true, {
+          card: "Read my story"
         });
         if (feedback) feedback.textContent = "Great reading! Your story is a strong one.";
         completeExtraGame("pitch", "Pitch Practice is finished.");
