@@ -436,13 +436,217 @@ function getCoachSteps(card) {
   return [{ coach: card.prompt, say: card.model, voiceFile: card.voiceFile }];
 }
 
+// ---------- Pitch Practice: The Granola Kid ----------
+// Zamaan's 2-3 minute pitch, cut from his story and kept in his own words.
+// Each piece of text is shown on its own line with a pause mark after it, matching the
+// pauses in his speech. The voice clips are optional: if a file is missing, the app plays
+// a general Granola Kid coach line instead.
+const pitchParts = [
+  {
+    id: "hello",
+    title: "Hello",
+    coach: "First, say hello and tell them who you are.",
+    lines: [
+      "Hello,",
+      "My name is Zamaan Jivraj, but many people know me as The Granola Kid!"
+    ],
+    voiceFile: "audio/personality/pitch-hello.mp3"
+  },
+  {
+    id: "start",
+    title: "How it started",
+    coach: "Now tell them how The Granola Kid started.",
+    lines: [
+      "During COVID, I began baking bread at home.",
+      "Around that time, my mom needed granola, so I decided to try making it.",
+      "My brother Keyaan ate the granola as part of his training.",
+      "He told me it was so good that I should sell it.",
+      "In fact, he was the one who came up with the name The Granola Kid.",
+      "That's how my business began — out of our family kitchen, with love, teamwork, and a simple idea."
+    ],
+    voiceFile: "audio/personality/pitch-start.mp3"
+  },
+  {
+    id: "stores",
+    title: "Markets to stores",
+    coach: "Tell them how you went from markets to grocery stores.",
+    lines: [
+      "At first,",
+      "my dad drove me to farmers' markets where I sold my granola.",
+      "I got to talk to people,",
+      "share my story, and see their excitement when they tried the granola!",
+      "As the business grew, we started working with Hayley at Made Fresh Foods.",
+      "They make our granola using our recipe.",
+      "Now,",
+      "The Granola Kid is sold in grocery stores, and I get to see it on shelves.",
+      "Every time someone buys a bag,",
+      "I feel proud."
+    ],
+    voiceFile: "audio/personality/pitch-stores.mp3"
+  },
+  {
+    id: "recognition",
+    title: "Recognition",
+    coach: "Tell them about the news, the movie, and the award.",
+    lines: [
+      "In 2021, I was featured on Global News.",
+      "I was also part of the movie \"Minding My Own Business.\"",
+      "The Granola Kid was recognized as a finalist in the Untapped Awards for being an inclusive business."
+    ],
+    voiceFile: "audio/personality/pitch-recognition.mp3"
+  },
+  {
+    id: "forward",
+    title: "Looking forward",
+    coach: "Last part! Tell them your dream, then ask them to try your granola.",
+    lines: [
+      "For me, The Granola Kid is more than a business.",
+      "It is my way of showing the world that people with Down syndrome have value, skills, and dreams.",
+      "I want to keep growing my business, reaching more stores, and sharing my story with more people.",
+      "Thank you for listening to my story.",
+      "Would you like to try some granola?"
+    ],
+    voiceFile: "audio/personality/pitch-forward.mp3"
+  }
+];
+
+// After the full pitch, Coach pretends to be the person Zamaan met and asks follow-up questions.
+// Every suggested answer comes from Zamaan's story.
+const pitchMeetingQuestions = [
+  { coach: "How did you start The Granola Kid?", say: "During COVID, my mom needed granola, so I decided to try making it.", voiceFile: "audio/personality/pitch-q-start.mp3" },
+  { coach: "Who came up with the name?", say: "My brother Keyaan came up with the name The Granola Kid.", voiceFile: "audio/personality/pitch-q-name.mp3" },
+  { coach: "Where did you sell it first?", say: "At first, my dad drove me to farmers' markets where I sold my granola.", voiceFile: "audio/personality/pitch-q-first.mp3" },
+  { coach: "Can you make enough granola for our stores?", say: "Yes! Hayley at Made Fresh Foods makes our granola using our recipe.", voiceFile: "audio/personality/pitch-q-enough.mp3" },
+  { coach: "Where can I buy it now?", say: "The Granola Kid is sold in grocery stores.", voiceFile: "audio/personality/pitch-q-where.mp3" },
+  { coach: "Have I seen you on the news?", say: "In 2021, I was featured on Global News.", voiceFile: "audio/personality/pitch-q-news.mp3" },
+  { coach: "What do you want to do next?", say: "I want to keep growing my business and reaching more stores.", voiceFile: "audio/personality/pitch-q-next.mp3" }
+];
+
+// Zamaan's full story, in his own words. Each inner list is one paragraph;
+// the app shows a pause mark between the pieces, matching the gaps in his original speech.
+const pitchSpeech = [
+  {
+    "heading": "Hello",
+    "paragraphs": [
+      [
+        "Hello,"
+      ],
+      [
+        "My name is Zamaan Jivraj, but many people know me as The Granola Kid!"
+      ],
+      [
+        "I was born with Down syndrome, and my journey has had many challenges, but also many joys.",
+        "I am excited to share my story with you today.",
+        "I hope it can encourage other families and show what is possible when we never give up."
+      ]
+    ]
+  },
+  {
+    "heading": "Starting The Granola Kid",
+    "paragraphs": [
+      [
+        "During COVID, I began baking bread at home.",
+        "Around that time, my mom needed granola, so I decided to try making it."
+      ],
+      [
+        "My brother Keyaan ate the granola as part of his training.",
+        "He told me it was so good that I should sell it.",
+        "In fact, he was the one who came up with the name The Granola Kid."
+      ],
+      [
+        "That's how my business began — out of our family kitchen, with love, teamwork, and a simple idea."
+      ]
+    ]
+  },
+  {
+    "heading": "From Farmers’ Markets to Grocery Stores",
+    "paragraphs": [
+      [
+        "At first,",
+        "my dad drove me to farmers' markets where I sold my granola.",
+        "The markets were a great start, because I met many customers who came to love my product.",
+        "I got to talk to people,",
+        "share my story, and see their excitement when they tried the granola!"
+      ],
+      [
+        "As the business grew,",
+        "I became too busy to keep doing the markets. But they were an important step that helped me get noticed.",
+        "They taught me how much people enjoyed what I was making."
+      ],
+      [
+        "Now,",
+        "The Granola Kid is sold in grocery stores, and I get to see it on shelves.",
+        "Every time someone buys a bag,",
+        "I feel proud."
+      ]
+    ]
+  },
+  {
+    "heading": "Recognition Along the Way",
+    "paragraphs": [
+      [
+        "Along my journey, I've been honoured to share my story in different ways."
+      ],
+      [
+        "In 2021, I was featured on Global News."
+      ],
+      [
+        "I was also part of the movie \"Minding My Own Business.\""
+      ],
+      [
+        "More recently, The Granola Kid was recognized as a finalist in the Untapped Awards for being an inclusive business."
+      ],
+      [
+        "Each of these moments showed me that people value not only the product I make, but also the message of possibility behind it."
+      ]
+    ]
+  },
+  {
+    "heading": "Looking Forward",
+    "paragraphs": [
+      [
+        "For me, The Granola Kid is more than a business. It is my way of showing the world that people with Down syndrome have value, skills, and dreams."
+      ],
+      [
+        "I want to keep growing my business, reaching more stores, and sharing my story with more people."
+      ],
+      [
+        "But even more important, I want to inspire families and young people. I want them to see that a future is possible — a future full of independence, pride, and joy."
+      ]
+    ]
+  },
+  {
+    "heading": "In Closing",
+    "paragraphs": [
+      [
+        "Thank you for listening to my story."
+      ],
+      [
+        "I want to leave you with this thought: having Down syndrome is not what defines me. What defines me is my determination, my hard work, and my dream to make a difference."
+      ],
+      [
+        "I hope every person with Down syndrome has the chance to find their own dream, and I believe that with support and love, they can achieve amazing things."
+      ],
+      [
+        "Thank you."
+      ]
+    ]
+  }
+];
+
+const pitchPartSeconds = 30;
+const pitchTargetSeconds = pitchParts.length * pitchPartSeconds; // 2:30
+const pitchMaxSeconds = 180; // 3:00
+const pitchQuestionsPerMeeting = 2;
+
 const extraGameOrder = [
   { id: "sort", label: "Sort" },
   { id: "pattern", label: "Pattern" },
   { id: "money-math", label: "Money Math" },
   { id: "business", label: "Business" },
   { id: "pronouns", label: "Family Words" },
-  { id: "conversation-coach", label: "Conversation Coach" }
+  { id: "conversation-coach", label: "Conversation Coach" },
+  { id: "pitch", label: "Pitch Practice" }
 ];
 
 const defaultState = {
@@ -2798,6 +3002,10 @@ function renderMiniGames() {
       <p class="mini-feedback" aria-live="polite">${escapeHtml(coachChatHint)}</p>
     </article>
 
+    <article class="${getExtraGameClass("pitch", extraProgress, currentExtraStep)} pitch-card" data-mini-game="pitch" ${pitchSession.recordingUrl || pitchSession.phase === "done" ? "" : getExtraGameHidden("pitch", currentExtraStep)}>
+      ${buildPitchMarkup()}
+    </article>
+
     ${areExtraGamesComplete()
       ? `<article class="mini-game extra-path-complete">
           <div class="mini-game-header">
@@ -2948,6 +3156,422 @@ function getConversationCoachPrompt() {
   const offset = curriculumDay % conversationCoachDeck.length;
   const index = (offset + getConversationCoachIndex()) % conversationCoachDeck.length;
   return conversationCoachDeck[index];
+}
+
+// ---------- Pitch Practice helpers ----------
+// Days 1-5 of each 6-day cycle practise one part. Day 6 is the full timed pitch plus a pretend meeting.
+const pitchSession = {
+  phase: "ready", // ready | pitching | meeting | done
+  partIndex: 0,
+  startedAt: 0,
+  timerId: 0,
+  questionIndex: 0,
+  recorder: null,
+  stream: null,
+  chunks: [],
+  recordingUrl: "",
+  recordingSeconds: 0,
+  isRecording: false,
+  micMessage: ""
+};
+
+function getPitchDefaultMode() {
+  return curriculumDay % (pitchParts.length + 1) === pitchParts.length ? "full" : "part";
+}
+
+function getPitchMode() {
+  const chosen = sessionStorage.getItem(`dailyAdventurePitchMode-${todayKey}`);
+  return ["full", "part", "read"].includes(chosen) ? chosen : getPitchDefaultMode();
+}
+
+function setPitchMode(mode) {
+  sessionStorage.setItem(`dailyAdventurePitchMode-${todayKey}`, mode);
+}
+
+function getTodayPitchPart() {
+  return pitchParts[curriculumDay % (pitchParts.length + 1) % pitchParts.length];
+}
+
+function getTodayMeetingQuestions() {
+  return seededShuffle(pitchMeetingQuestions, `${todayKey}|pitch-meeting`).slice(0, pitchQuestionsPerMeeting);
+}
+
+function formatPitchTime(totalSeconds) {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, "0")}`;
+}
+
+function getPitchElapsed() {
+  return pitchSession.startedAt ? (Date.now() - pitchSession.startedAt) / 1000 : 0;
+}
+
+function getPitchTimeStatus(seconds) {
+  if (seconds < 120) return { tone: "go", text: "Keep going. Nice and slow." };
+  if (seconds <= pitchMaxSeconds) return { tone: "good", text: "Great timing!" };
+  return { tone: "long", text: "Time to finish up." };
+}
+
+function canRecordPitch() {
+  return Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+}
+
+async function startPitchRecording() {
+  if (!canRecordPitch() || pitchSession.isRecording) return false;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const recorder = new MediaRecorder(stream);
+    pitchSession.stream = stream;
+    pitchSession.recorder = recorder;
+    pitchSession.chunks = [];
+    pitchSession.recordStartedAt = Date.now();
+    recorder.addEventListener("dataavailable", (event) => {
+      if (event.data && event.data.size) pitchSession.chunks.push(event.data);
+    });
+    recorder.start();
+    pitchSession.isRecording = true;
+    pitchSession.micMessage = "";
+    return true;
+  } catch (error) {
+    pitchSession.micMessage = "The microphone is off. You can still practise out loud.";
+    return false;
+  }
+}
+
+function stopPitchRecording() {
+  return new Promise((resolve) => {
+    const recorder = pitchSession.recorder;
+    if (!recorder || !pitchSession.isRecording) {
+      resolve(false);
+      return;
+    }
+    recorder.addEventListener("stop", () => {
+      if (pitchSession.recordingUrl) URL.revokeObjectURL(pitchSession.recordingUrl);
+      const blob = new Blob(pitchSession.chunks, { type: recorder.mimeType || "audio/mp4" });
+      pitchSession.recordingUrl = URL.createObjectURL(blob);
+      pitchSession.recordingSeconds = (Date.now() - (pitchSession.recordStartedAt || Date.now())) / 1000;
+      if (pitchSession.stream) pitchSession.stream.getTracks().forEach((track) => track.stop());
+      pitchSession.stream = null;
+      pitchSession.recorder = null;
+      pitchSession.isRecording = false;
+      resolve(true);
+    }, { once: true });
+    recorder.stop();
+  });
+}
+
+function playPitchRecording() {
+  if (!pitchSession.recordingUrl) return;
+  if (currentVoicePrompt) {
+    currentVoicePrompt.pause();
+  }
+  const player = getHiddenVoicePlayer();
+  currentVoicePrompt = player;
+  player.src = pitchSession.recordingUrl;
+  player.currentTime = 0;
+  player.play().catch(() => {});
+}
+
+function clearPitchTimer() {
+  if (pitchSession.timerId) window.clearInterval(pitchSession.timerId);
+  pitchSession.timerId = 0;
+}
+
+function updatePitchTimerUi() {
+  const elapsed = getPitchElapsed();
+  const clock = document.getElementById("pitchClock");
+  const fill = document.getElementById("pitchTimeFill");
+  const status = document.getElementById("pitchTimeStatus");
+  if (clock) clock.textContent = `${formatPitchTime(elapsed)} / ${formatPitchTime(pitchTargetSeconds)}`;
+  if (fill) fill.style.width = `${Math.min(100, (elapsed / pitchTargetSeconds) * 100)}%`;
+  const timeStatus = getPitchTimeStatus(elapsed);
+  if (fill) fill.dataset.tone = timeStatus.tone;
+  if (status) {
+    status.textContent = timeStatus.text;
+    status.dataset.tone = timeStatus.tone;
+  }
+}
+
+function resetPitchSession() {
+  clearPitchTimer();
+  pitchSession.phase = "ready";
+  pitchSession.partIndex = 0;
+  pitchSession.startedAt = 0;
+  pitchSession.questionIndex = 0;
+}
+
+function buildPausedLinesMarkup(lines) {
+  return lines.map((line, index) => (
+    `<p class="pitch-line">${escapeHtml(line)}</p>${index < lines.length - 1 ? '<span class="pitch-pause" aria-label="pause">pause</span>' : ""}`
+  )).join("");
+}
+
+function buildPitchLinesMarkup(part) {
+  return `<div class="pitch-lines">${buildPausedLinesMarkup(part.lines)}</div>`;
+}
+
+function buildSpeechMarkup() {
+  return `<div class="pitch-speech">${pitchSpeech.map((section) => `
+    <section class="pitch-speech-section">
+      <h3>${escapeHtml(section.heading)}</h3>
+      ${section.paragraphs.map((paragraph) => `<div class="pitch-speech-paragraph">${buildPausedLinesMarkup(paragraph)}</div>`).join("")}
+    </section>`).join("")}</div>`;
+}
+
+function buildPitchRecordControls(showRecord) {
+  if (!canRecordPitch()) return "";
+  const recordButton = showRecord
+    ? `<button class="tile pitch-record ${pitchSession.isRecording ? "is-recording" : ""}" data-pitch-action="record">${pitchSession.isRecording ? "Stop recording" : "Record me"}</button>`
+    : "";
+  const playButton = pitchSession.recordingUrl && !pitchSession.isRecording
+    ? `<button class="tile" data-pitch-action="playback">Listen to me</button>`
+    : "";
+  return recordButton + playButton;
+}
+
+function buildPitchModeSwitch(mode) {
+  const option = (id, label) => `<button class="pitch-mode ${mode === id ? "selected" : ""}" data-pitch-action="mode-${id}" aria-pressed="${mode === id}">${label}</button>`;
+  return `
+    <div class="pitch-mode-switch" role="group" aria-label="Pitch practice type">
+      ${option("read", "My story")}
+      ${option("part", "One part")}
+      ${option("full", "Full pitch")}
+    </div>`;
+}
+
+function buildPitchMarkup() {
+  const mode = getPitchMode();
+  const header = (label) => `
+    <div class="mini-game-header">
+      <span>Pitch Practice</span>
+      <strong>${escapeHtml(label)}</strong>
+    </div>`;
+  const micNote = pitchSession.micMessage ? `<p class="pitch-note">${escapeHtml(pitchSession.micMessage)}</p>` : "";
+
+  if (mode === "read") {
+    return `
+      ${header("Read my story")}
+      ${buildPitchModeSwitch(mode)}
+      <p class="pitch-coach">This is your story, in your own words. Read it to remember it. Your pitch comes from it.</p>
+      ${buildSpeechMarkup()}
+      <div class="pitch-actions">
+        <button class="tile pitch-primary" data-pitch-action="read-done">I read it!</button>
+      </div>
+      <p class="mini-feedback" aria-live="polite">Take a breath at each pause.</p>`;
+  }
+
+  if (mode === "part") {
+    const part = getTodayPitchPart();
+    const partNumber = pitchParts.indexOf(part) + 1;
+    return `
+      ${header(`Part ${partNumber} of ${pitchParts.length}: ${part.title}`)}
+      ${buildPitchModeSwitch(mode)}
+      <p class="pitch-coach">${escapeHtml(part.coach)}</p>
+      ${buildPitchLinesMarkup(part)}
+      <div class="pitch-actions">
+        <button class="tile" data-pitch-action="hear">Hear Coach</button>
+        ${buildPitchRecordControls(true)}
+        <button class="tile pitch-primary" data-pitch-action="part-done">I said it!</button>
+      </div>
+      ${micNote}
+      <p class="mini-feedback" aria-live="polite">Say each line out loud. Go slow and look up.</p>`;
+  }
+
+  const segments = pitchParts.map((part, index) => {
+    const classes = ["pitch-segment"];
+    if (pitchSession.phase !== "ready" && index < pitchSession.partIndex) classes.push("done");
+    if (pitchSession.phase === "meeting" || pitchSession.phase === "done") classes.push("done");
+    if (pitchSession.phase === "pitching" && index === pitchSession.partIndex) classes.push("active");
+    return `<span class="${classes.join(" ")}">${index + 1}. ${escapeHtml(part.title)}</span>`;
+  }).join("");
+
+  if (pitchSession.phase === "ready") {
+    return `
+      ${header("Full pitch: The Granola Kid")}
+      ${buildPitchModeSwitch(mode)}
+      <p class="pitch-coach">Pretend you just met someone new. Say your whole pitch, one part at a time.</p>
+      <div class="pitch-segments">${segments}</div>
+      <p class="pitch-goal">Goal: 2 to 3 minutes</p>
+      <div class="pitch-actions">
+        <button class="tile pitch-primary" data-pitch-action="start">Start my pitch</button>
+        ${buildPitchRecordControls(false)}
+      </div>
+      ${micNote}
+      <p class="mini-feedback" aria-live="polite">${canRecordPitch() ? "The app will record you so you can listen after." : "Tap Start when you are ready."}</p>`;
+  }
+
+  if (pitchSession.phase === "pitching") {
+    const part = pitchParts[pitchSession.partIndex];
+    const isLast = pitchSession.partIndex >= pitchParts.length - 1;
+    return `
+      ${header(`Part ${pitchSession.partIndex + 1} of ${pitchParts.length}: ${part.title}`)}
+      <div class="pitch-timer">
+        <strong id="pitchClock" class="pitch-clock">${formatPitchTime(getPitchElapsed())} / ${formatPitchTime(pitchTargetSeconds)}</strong>
+        <div class="pitch-time-track" aria-hidden="true"><span id="pitchTimeFill"></span></div>
+        <p id="pitchTimeStatus" class="pitch-time-status"></p>
+      </div>
+      <div class="pitch-segments">${segments}</div>
+      ${buildPitchLinesMarkup(part)}
+      <div class="pitch-actions">
+        <button class="tile pitch-primary" data-pitch-action="next-part">${isLast ? "I finished!" : "Next part"}</button>
+      </div>
+      ${pitchSession.isRecording ? `<p class="pitch-note pitch-recording-dot">Recording</p>` : micNote}`;
+  }
+
+  if (pitchSession.phase === "meeting") {
+    const questions = getTodayMeetingQuestions();
+    const question = questions[pitchSession.questionIndex];
+    return `
+      ${header(`Pretend meeting: question ${pitchSession.questionIndex + 1} of ${questions.length}`)}
+      <p class="pitch-coach">Great pitch! Now the person you met has a question.</p>
+      <div class="coach-chat" aria-label="Pretend meeting">
+        <div class="coach-message-row coach-message-row-bot">
+          <div class="coach-avatar">?</div>
+          <div class="coach-bubble coach-bubble-bot"><span>Person you met</span><p>${escapeHtml(question.coach)}</p></div>
+        </div>
+        <div class="coach-message-row coach-message-row-user coach-suggested-reply">
+          <div class="coach-bubble coach-bubble-user"><span>Zamaan can say</span><p>${escapeHtml(question.say)}</p></div>
+        </div>
+      </div>
+      <div class="pitch-actions">
+        <button class="tile" data-pitch-action="hear-question">Hear question</button>
+        <button class="tile pitch-primary" data-pitch-action="answered">I answered</button>
+      </div>
+      <p class="mini-feedback" aria-live="polite">Say the blue answer out loud.</p>`;
+  }
+
+  // done
+  return `
+    ${header("Pitch complete!")}
+    <p class="pitch-coach">You did your whole pitch and answered their questions. Great job, Granola Kid!</p>
+    <p class="pitch-goal">Your time: ${formatPitchTime(pitchSession.finalSeconds || 0)}</p>
+    <div class="pitch-actions">
+      ${buildPitchRecordControls(false)}
+      <button class="tile" data-pitch-action="again">Try again</button>
+    </div>`;
+}
+
+function attachPitchHandlers() {
+  if (pitchSession.phase === "pitching") {
+    clearPitchTimer();
+    updatePitchTimerUi();
+    pitchSession.timerId = window.setInterval(updatePitchTimerUi, 250);
+  }
+
+  document.querySelectorAll("[data-mini-game='pitch'] [data-pitch-action]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const game = button.closest(".mini-game");
+      const feedback = game.querySelector(".mini-feedback");
+      const action = button.dataset.pitchAction;
+
+      if (action === "mode-part" || action === "mode-full" || action === "mode-read") {
+        if (pitchSession.isRecording) await stopPitchRecording();
+        resetPitchSession();
+        setPitchMode(action.replace("mode-", ""));
+        renderMiniGames();
+        return;
+      }
+
+      if (action === "read-done") {
+        logLearningAttempt("Pitch Practice", "Read my story", "Read my story", "Read story", "My story", true, {
+          card: "Read my story"
+        });
+        if (feedback) feedback.textContent = "Great reading! Your story is a strong one.";
+        completeExtraGame("pitch", "Pitch Practice is finished.");
+        return;
+      }
+
+      if (action === "hear") {
+        speakClip(getTodayPitchPart().voiceFile, "conversationCoachBusiness");
+        return;
+      }
+
+      if (action === "record") {
+        if (pitchSession.isRecording) {
+          await stopPitchRecording();
+        } else {
+          await startPitchRecording();
+        }
+        renderMiniGames();
+        return;
+      }
+
+      if (action === "playback") {
+        playPitchRecording();
+        if (feedback) feedback.textContent = "Listen to yourself. What did you do well?";
+        return;
+      }
+
+      if (action === "part-done") {
+        if (pitchSession.isRecording) await stopPitchRecording();
+        const part = getTodayPitchPart();
+        logLearningAttempt("Pitch Practice", part.title, part.coach, "Practised pitch part", part.lines.join(" "), true, {
+          card: `Part ${pitchParts.indexOf(part) + 1} of ${pitchParts.length}`
+        });
+        if (feedback) feedback.textContent = "Great job! That part sounded strong.";
+        completeExtraGame("pitch", "Pitch Practice is finished.");
+        return;
+      }
+
+      if (action === "start") {
+        resetPitchSession();
+        pitchSession.phase = "pitching";
+        pitchSession.startedAt = Date.now();
+        await startPitchRecording();
+        renderMiniGames();
+        return;
+      }
+
+      if (action === "next-part") {
+        if (pitchSession.partIndex < pitchParts.length - 1) {
+          pitchSession.partIndex += 1;
+          renderMiniGames();
+          return;
+        }
+        pitchSession.finalSeconds = getPitchElapsed();
+        clearPitchTimer();
+        if (pitchSession.isRecording) await stopPitchRecording();
+        logLearningAttempt("Pitch Practice", "Full pitch", "Say the whole Granola Kid pitch", `Finished in ${formatPitchTime(pitchSession.finalSeconds)}`, "2:00 to 3:00", pitchSession.finalSeconds >= 60, {
+          card: "Full pitch"
+        });
+        pitchSession.phase = "meeting";
+        pitchSession.questionIndex = 0;
+        renderMiniGames();
+        const question = getTodayMeetingQuestions()[0];
+        speakClip(question.voiceFile, "conversationCoachBusiness");
+        return;
+      }
+
+      if (action === "hear-question") {
+        const question = getTodayMeetingQuestions()[pitchSession.questionIndex];
+        speakClip(question.voiceFile, "conversationCoachBusiness");
+        return;
+      }
+
+      if (action === "answered") {
+        const questions = getTodayMeetingQuestions();
+        const question = questions[pitchSession.questionIndex];
+        logLearningAttempt("Pitch Practice", "Pretend meeting", question.coach, "Answered buyer question", question.say, true, {
+          card: "Pretend meeting"
+        });
+        if (pitchSession.questionIndex < questions.length - 1) {
+          pitchSession.questionIndex += 1;
+          renderMiniGames();
+          speakClip(questions[pitchSession.questionIndex].voiceFile, "conversationCoachBusiness");
+          return;
+        }
+        pitchSession.phase = "done";
+        renderMiniGames();
+        speak("", "conversationCoachNice");
+        completeExtraGame("pitch", "Pitch Practice is finished.", 2500);
+        return;
+      }
+
+      if (action === "again") {
+        resetPitchSession();
+        renderMiniGames();
+      }
+    });
+  });
 }
 
 function attachRoundHandlers() {
@@ -3226,6 +3850,7 @@ if (pinBack) {
 }
 
 function attachMiniGameHandlers() {
+  attachPitchHandlers();
   sortPicks.clear();
 
   document.querySelectorAll("[data-mini-game='sort'] .tile").forEach((tile) => {
@@ -3880,7 +4505,7 @@ if (quickSettingsButton && quickSettingsPanel) {
 }
 
 // ---------- Notices: new questions, new app version ----------
-const APP_VERSION = "2026-11-01d";
+const APP_VERSION = "2026-12-13-pitch";
 
 function showNotice(id, message, actionLabel, onAction) {
   if (document.getElementById(id)) return;

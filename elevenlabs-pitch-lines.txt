@@ -1,0 +1,44 @@
+Zamaan's Daily Adventure - 12 Pitch Practice clips (December 2026)
+
+Same voice and model as the main script: Arthur - Conversational American
+(ElevenLabs voice id 3LPKEa2TICTsITcoxL7H), model eleven_v4.
+Square-bracket words are ElevenLabs v4 audio tags, not spoken.
+To redo a clip: paste its line into ElevenLabs with the same voice and model, export MP3, keep the filename.
+
+audio/personality/pitch-hello.mp3
+  [excited] Pitch time, Zamaan! [warmly] First, say hello and tell them who you are. [slowly] Start with... Hello, my name is Zamaan.
+
+audio/personality/pitch-start.mp3
+  [warmly] Now tell them how The Granola Kid started. [slowly] Start with... During COVID.
+
+audio/personality/pitch-stores.mp3
+  [excited] Markets to stores! [warmly] Tell them how your granola got all the way to the grocery store. [slowly] Start with... At first.
+
+audio/personality/pitch-recognition.mp3
+  [excited] Ooh, this is the cool part! [laughs] Tell them about the news, the movie, and the award. [slowly] Start with... In 2021.
+
+audio/personality/pitch-forward.mp3
+  [warmly] Last part, Zamaan! [slowly] Tell them your dream... then ask them to try your granola. Start with... For me.
+
+Pretend meeting (Arthur plays the person Zamaan just met):
+
+audio/personality/pitch-q-start.mp3
+  [curious] So... how did you start The Granola Kid?
+
+audio/personality/pitch-q-name.mp3
+  [laughs] I love that name! [curious] Who came up with it?
+
+audio/personality/pitch-q-first.mp3
+  [curious] Where did you sell it first?
+
+audio/personality/pitch-q-enough.mp3
+  [curious] Can you make enough granola for our stores?
+
+audio/personality/pitch-q-where.mp3
+  [warmly] Where can I buy it now?
+
+audio/personality/pitch-q-news.mp3
+  [excited] Wait... have I seen you on the news?
+
+audio/personality/pitch-q-next.mp3
+  [warmly] So, what do you want to do next?

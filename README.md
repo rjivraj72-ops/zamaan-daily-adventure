@@ -67,6 +67,18 @@ This folder is ready to publish with GitHub Pages. Put every file in this folder
 - **Fresh questions banner:** shown once whenever a new question set (a new `version` in `question-bank.json`) loads for the first time.
 - **Conversation Coach clips:** topic clips such as `coach-paris-1.mp3` play when they exist and fall back to the general coach line when they don't. Scripts for new clips are in `elevenlabs-new-coach-lines.txt`.
 
+### Pitch Practice
+
+The last Extra Path step helps Zamaan practise a 2-3 minute pitch for The Granola Kid. The pitch is cut from his own story and keeps his own words. The only added line is the closing ask: "Would you like to try some granola?"
+
+- **My story:** his full story, so he can review it. Pause marks show where he takes a breath.
+- **One part (5 of every 6 days):** he practises one part of the pitch (Hello, How it started, Markets to stores, Recognition, Looking forward). He can hear Coach, record himself, and listen back.
+- **Full pitch (every 6th day):** he says the whole pitch with a big timer (goal: 2 to 3 minutes), then does a pretend meeting where Coach asks 2 follow-up questions. Every suggested answer comes from his story.
+- He can switch between the three at any time with the buttons at the top of the card.
+- Recordings stay on the phone only for that visit. They are not uploaded or synced.
+- Each practice is logged as `Pitch Practice` for the caregiver report.
+- To change the pitch, the speech or the questions, edit `pitchParts`, `pitchSpeech` (his story) and `pitchMeetingQuestions` near the top of `app.js`. Its Arthur voice clips are `audio/personality/pitch-*.mp3`; their scripts are in `elevenlabs-pitch-lines.txt`.
+
 ### Releasing a code change
 
 When you change `app.js`, `styles.css`, `refresh.css`, `polish.css` or the HTML pages, bump these together so phones pick the change up:
