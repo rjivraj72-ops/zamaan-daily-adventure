@@ -437,74 +437,252 @@ function getCoachSteps(card) {
 }
 
 // ---------- Pitch Practice: The Granola Kid ----------
-// Zamaan's 2-3 minute pitch, in five parts. Edit the lines here to change his script.
-// Each part takes about 30 seconds to say slowly. The voice clips are optional: if a file
-// is missing, the app plays a general Granola Kid coach line instead.
+// Zamaan's 2-3 minute pitch, cut from his Summit speech and kept in his own words.
+// Each piece of text is shown on its own line with a pause mark after it, matching the
+// pauses in his speech. The voice clips are optional: if a file is missing, the app plays
+// a general Granola Kid coach line instead.
 const pitchParts = [
   {
     id: "hello",
     title: "Hello",
     coach: "First, say hello and tell them who you are.",
     lines: [
-      "Hi, my name is Zamaan.",
-      "I am from The Granola Kid.",
-      "Thank you for meeting with me."
+      "Hello,",
+      "My name is Zamaan Jivraj, but many people know me as The Granola Kid!"
     ],
     voiceFile: "audio/personality/pitch-hello.mp3"
   },
   {
-    id: "what",
-    title: "What we make",
-    coach: "Now tell them what The Granola Kid makes.",
+    id: "start",
+    title: "How it started",
+    coach: "Now tell them how The Granola Kid started.",
     lines: [
-      "We make yummy granola.",
-      "Our co-packer makes the granola for us.",
-      "We focus on sales and marketing."
+      "After high school, I wanted to find something meaningful to do.",
+      "During COVID, I began baking bread at home.",
+      "Around that time, my mom needed granola, so I decided to try making it.",
+      "My brother Keyaan ate the granola as part of his training.",
+      "He told me it was so good that I should sell it.",
+      "In fact, he was the one who came up with the name The Granola Kid.",
+      "That's how my business began — out of our family kitchen, with love, teamwork, and a simple idea."
     ],
-    voiceFile: "audio/personality/pitch-what.mp3"
+    voiceFile: "audio/personality/pitch-start.mp3"
   },
   {
-    id: "where",
-    title: "Where to buy it",
-    coach: "Tell them where people can buy your granola.",
+    id: "stores",
+    title: "Markets to stores",
+    coach: "Tell them how you went from markets to grocery stores.",
     lines: [
-      "You can buy our granola at IGA, Stong's Market, and Fresh St. Market.",
-      "You can learn more at thegranolakid.com."
+      "At first,",
+      "my dad drove me to farmers' markets where I sold my granola.",
+      "I got to talk to people,",
+      "share my story, and see their excitement when they tried the granola!",
+      "Now,",
+      "The Granola Kid is sold in grocery stores, and I get to see it on shelves.",
+      "Every time someone buys a bag,",
+      "I feel proud."
     ],
-    voiceFile: "audio/personality/pitch-where.mp3"
+    voiceFile: "audio/personality/pitch-stores.mp3"
   },
   {
-    id: "special",
-    title: "What makes us special",
-    coach: "Tell them what makes The Granola Kid special.",
+    id: "recognition",
+    title: "Recognition",
+    coach: "Tell them about the news, the movie, and the award.",
     lines: [
-      "Our motto is: Every crunch creates change!",
-      "We partner with the Down Syndrome Resource Foundation.",
-      "In 2024, we were nominated for Most Inclusive Business in BC."
+      "In 2021, I was featured on Global News.",
+      "I was also part of the movie \"Minding My Own Business.\"",
+      "The Granola Kid was recognized as a finalist in the Untapped Awards for being an inclusive business."
     ],
-    voiceFile: "audio/personality/pitch-special.mp3"
+    voiceFile: "audio/personality/pitch-recognition.mp3"
   },
   {
-    id: "ask",
-    title: "The ask",
-    coach: "Last part! Ask them for something, then say thank you.",
+    id: "forward",
+    title: "Looking forward",
+    coach: "Last part! Tell them your dream, then ask them to try your granola.",
     lines: [
-      "Would you like to try some granola?",
-      "Can we sell our granola at your store?",
-      "Thank you for your time!"
+      "For me, The Granola Kid is more than a business.",
+      "It is my way of showing the world that people with Down syndrome have value, skills, and dreams.",
+      "I want to keep growing my business, reaching more stores, and sharing my story with more people.",
+      "Thank you for listening to my story.",
+      "Would you like to try some granola?"
     ],
-    voiceFile: "audio/personality/pitch-ask.mp3"
+    voiceFile: "audio/personality/pitch-forward.mp3"
   }
 ];
 
 // After the full pitch, Coach pretends to be the person Zamaan met and asks follow-up questions.
+// Every suggested answer comes from Zamaan's speech.
 const pitchMeetingQuestions = [
-  { coach: "How much does your granola cost?", say: "Let me check and get back to you.", voiceFile: "audio/personality/pitch-q-cost.mp3" },
-  { coach: "Where can I buy it?", say: "You can buy it at IGA, Stong's Market, and Fresh St. Market.", voiceFile: "audio/personality/pitch-q-where.mp3" },
-  { coach: "Who makes the granola?", say: "Our co-packer makes the granola.", voiceFile: "audio/personality/pitch-q-who.mp3" },
-  { coach: "What is your motto?", say: "Every crunch creates change!", voiceFile: "audio/personality/pitch-q-motto.mp3" },
-  { coach: "How can I learn more?", say: "You can go to thegranolakid.com.", voiceFile: "audio/personality/pitch-q-learn.mp3" },
-  { coach: "Can I try some?", say: "Yes! Here is a sample. I hope you like it.", voiceFile: "audio/personality/pitch-q-sample.mp3" }
+  { coach: "How did you start The Granola Kid?", say: "During COVID, my mom needed granola, so I decided to try making it.", voiceFile: "audio/personality/pitch-q-start.mp3" },
+  { coach: "Who came up with the name?", say: "My brother Keyaan came up with the name The Granola Kid.", voiceFile: "audio/personality/pitch-q-name.mp3" },
+  { coach: "Where did you sell it first?", say: "At first, my dad drove me to farmers' markets where I sold my granola.", voiceFile: "audio/personality/pitch-q-first.mp3" },
+  { coach: "Where can I buy it now?", say: "The Granola Kid is sold in grocery stores.", voiceFile: "audio/personality/pitch-q-where.mp3" },
+  { coach: "Have I seen you on the news?", say: "In 2021, I was featured on Global News.", voiceFile: "audio/personality/pitch-q-news.mp3" },
+  { coach: "What do you want to do next?", say: "I want to keep growing my business and reaching more stores.", voiceFile: "audio/personality/pitch-q-next.mp3" }
+];
+
+// Zamaan's full Summit speech (Sept 17), in his words. Each inner list is one paragraph;
+// the app shows a pause mark between the pieces, matching the gaps in his original speech.
+const pitchSpeech = [
+  {
+    "heading": "Hello",
+    "paragraphs": [
+      [
+        "Hello Everyone,"
+      ],
+      [
+        "My name is Zamaan Jivraj, but many people know me as The Granola Kid!",
+        "I am very happy to be here with you today at this Summit."
+      ],
+      [
+        "I was born with Down syndrome, and my journey has had many challenges, but also many joys.",
+        "I am excited to share my story with you today.",
+        "I hope it can encourage other families and show what is possible when we never give up."
+      ]
+    ]
+  },
+  {
+    "heading": "School and Hard Work",
+    "paragraphs": [
+      [
+        "For me,",
+        "school was not easy.",
+        "My teachers did not always make it simple for me.",
+        "Many times, I felt like I was on my own.",
+        "But my mom was always there for me!"
+      ],
+      [
+        "Every evening after school, she would sit at the table with me, and we would go through the lessons together.",
+        "She taught me the material step by step.",
+        "It took patience, and a lot of extra hours, but we kept going."
+      ],
+      [
+        "When it came time for tests and exams, I wrote them on my own.",
+        "I even wrote the provincial exams for math and English by myself.",
+        "That was a very proud moment for me."
+      ],
+      [
+        "In the end,",
+        "I earned my Dogwood diploma!",
+        "It wasn't easy, but I did it.",
+        "That diploma is proof that with hard work and support at home,",
+        "big goals can be achieved!"
+      ]
+    ]
+  },
+  {
+    "heading": "Starting The Granola Kid",
+    "paragraphs": [
+      [
+        "After high school, I wanted to find something meaningful to do.",
+        "During COVID, I began baking bread at home.",
+        "Around that time, my mom needed granola, so I decided to try making it."
+      ],
+      [
+        "My brother Keyaan ate the granola as part of his training.",
+        "He told me it was so good that I should sell it.",
+        "In fact, he was the one who came up with the name The Granola Kid."
+      ],
+      [
+        "That's how my business began — out of our family kitchen, with love, teamwork, and a simple idea."
+      ]
+    ]
+  },
+  {
+    "heading": "From Farmers’ Markets to Grocery Stores",
+    "paragraphs": [
+      [
+        "At first,",
+        "my dad drove me to farmers' markets where I sold my granola.",
+        "The markets were a great start, because I met many customers who came to love my product.",
+        "I got to talk to people,",
+        "share my story, and see their excitement when they tried the granola!"
+      ],
+      [
+        "As the business grew,",
+        "I became too busy to keep doing the markets. But they were an important step that helped me get noticed.",
+        "They taught me how much people enjoyed what I was making."
+      ],
+      [
+        "Now,",
+        "The Granola Kid is sold in grocery stores, and I get to see it on shelves.",
+        "Every time someone buys a bag,",
+        "I feel proud."
+      ]
+    ]
+  },
+  {
+    "heading": "Recognition Along the Way",
+    "paragraphs": [
+      [
+        "Along my journey, I've been honoured to share my story in different ways."
+      ],
+      [
+        "In 2021, I was featured on Global News."
+      ],
+      [
+        "I was also part of the movie \"Minding My Own Business.\""
+      ],
+      [
+        "More recently, The Granola Kid was recognized as a finalist in the Untapped Awards for being an inclusive business."
+      ],
+      [
+        "Each of these moments showed me that people value not only the product I make, but also the message of possibility behind it"
+      ]
+    ]
+  },
+  {
+    "heading": "A Message to Families",
+    "paragraphs": [
+      [
+        "To the families here today, I want to say this:",
+        "never give up on your child!"
+      ],
+      [
+        "Sometimes the school system will not make it easy.",
+        "Sometimes the supports will not be there.",
+        "But with hard work, love, and belief,",
+        "so much is possible!"
+      ],
+      [
+        "Your child may have to work harder than others,",
+        "but they are capable!",
+        "They can write their exams, they can graduate,",
+        "they can find joy,",
+        "and they can even create opportunities for themselves!"
+      ]
+    ]
+  },
+  {
+    "heading": "Looking Forward",
+    "paragraphs": [
+      [
+        "For me, The Granola Kid is more than a business. It is my way of showing the world that people with Down syndrome have value, skills, and dreams."
+      ],
+      [
+        "I want to keep growing my business, reaching more stores, and sharing my story with more people."
+      ],
+      [
+        "But even more important, I want to inspire families and young people. I want them to see that a future is possible — a future full of independence, pride, and joy."
+      ]
+    ]
+  },
+  {
+    "heading": "In Closing",
+    "paragraphs": [
+      [
+        "Thank you so much for inviting me to speak today. Thank you for listening to my story."
+      ],
+      [
+        "I want to leave you with this thought: having Down syndrome is not what defines me. What defines me is my determination, my hard work, and my dream to make a difference."
+      ],
+      [
+        "I hope every person with Down syndrome has the chance to find their own dream, and I believe that with support and love, they can achieve amazing things."
+      ],
+      [
+        "Thank you."
+      ]
+    ]
+  }
 ];
 
 const pitchPartSeconds = 30;
@@ -3054,7 +3232,7 @@ function getPitchDefaultMode() {
 
 function getPitchMode() {
   const chosen = sessionStorage.getItem(`dailyAdventurePitchMode-${todayKey}`);
-  return chosen === "full" || chosen === "part" ? chosen : getPitchDefaultMode();
+  return ["full", "part", "read"].includes(chosen) ? chosen : getPitchDefaultMode();
 }
 
 function setPitchMode(mode) {
@@ -3172,8 +3350,22 @@ function resetPitchSession() {
   pitchSession.questionIndex = 0;
 }
 
+function buildPausedLinesMarkup(lines) {
+  return lines.map((line, index) => (
+    `<p class="pitch-line">${escapeHtml(line)}</p>${index < lines.length - 1 ? '<span class="pitch-pause" aria-label="pause">pause</span>' : ""}`
+  )).join("");
+}
+
 function buildPitchLinesMarkup(part) {
-  return `<ol class="pitch-lines">${part.lines.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ol>`;
+  return `<div class="pitch-lines">${buildPausedLinesMarkup(part.lines)}</div>`;
+}
+
+function buildSpeechMarkup() {
+  return `<div class="pitch-speech">${pitchSpeech.map((section) => `
+    <section class="pitch-speech-section">
+      <h3>${escapeHtml(section.heading)}</h3>
+      ${section.paragraphs.map((paragraph) => `<div class="pitch-speech-paragraph">${buildPausedLinesMarkup(paragraph)}</div>`).join("")}
+    </section>`).join("")}</div>`;
 }
 
 function buildPitchRecordControls(showRecord) {
@@ -3188,10 +3380,12 @@ function buildPitchRecordControls(showRecord) {
 }
 
 function buildPitchModeSwitch(mode) {
+  const option = (id, label) => `<button class="pitch-mode ${mode === id ? "selected" : ""}" data-pitch-action="mode-${id}" aria-pressed="${mode === id}">${label}</button>`;
   return `
     <div class="pitch-mode-switch" role="group" aria-label="Pitch practice type">
-      <button class="pitch-mode ${mode === "part" ? "selected" : ""}" data-pitch-action="mode-part" aria-pressed="${mode === "part"}">One part</button>
-      <button class="pitch-mode ${mode === "full" ? "selected" : ""}" data-pitch-action="mode-full" aria-pressed="${mode === "full"}">Full pitch</button>
+      ${option("read", "Speech")}
+      ${option("part", "One part")}
+      ${option("full", "Full pitch")}
     </div>`;
 }
 
@@ -3203,6 +3397,18 @@ function buildPitchMarkup() {
       <strong>${escapeHtml(label)}</strong>
     </div>`;
   const micNote = pitchSession.micMessage ? `<p class="pitch-note">${escapeHtml(pitchSession.micMessage)}</p>` : "";
+
+  if (mode === "read") {
+    return `
+      ${header("Read my speech")}
+      ${buildPitchModeSwitch(mode)}
+      <p class="pitch-coach">This is the speech you gave at the Summit. Read it to remember your story. Your pitch comes from it.</p>
+      ${buildSpeechMarkup()}
+      <div class="pitch-actions">
+        <button class="tile pitch-primary" data-pitch-action="read-done">I read it!</button>
+      </div>
+      <p class="mini-feedback" aria-live="polite">Take a breath at each pause.</p>`;
+  }
 
   if (mode === "part") {
     const part = getTodayPitchPart();
@@ -3233,7 +3439,7 @@ function buildPitchMarkup() {
     return `
       ${header("Full pitch: The Granola Kid")}
       ${buildPitchModeSwitch(mode)}
-      <p class="pitch-coach">Pretend you just met a store buyer. Say your whole pitch, one part at a time.</p>
+      <p class="pitch-coach">Pretend you just met someone new. Say your whole pitch, one part at a time.</p>
       <div class="pitch-segments">${segments}</div>
       <p class="pitch-goal">Goal: 2 to 3 minutes</p>
       <div class="pitch-actions">
@@ -3267,27 +3473,27 @@ function buildPitchMarkup() {
     const question = questions[pitchSession.questionIndex];
     return `
       ${header(`Pretend meeting: question ${pitchSession.questionIndex + 1} of ${questions.length}`)}
-      <p class="pitch-coach">Great pitch! Now the buyer has a question.</p>
+      <p class="pitch-coach">Great pitch! Now the person you met has a question.</p>
       <div class="coach-chat" aria-label="Pretend meeting">
         <div class="coach-message-row coach-message-row-bot">
-          <div class="coach-avatar">B</div>
-          <div class="coach-bubble coach-bubble-bot"><span>Buyer</span><p>${escapeHtml(question.coach)}</p></div>
+          <div class="coach-avatar">?</div>
+          <div class="coach-bubble coach-bubble-bot"><span>Person you met</span><p>${escapeHtml(question.coach)}</p></div>
         </div>
         <div class="coach-message-row coach-message-row-user coach-suggested-reply">
           <div class="coach-bubble coach-bubble-user"><span>Zamaan can say</span><p>${escapeHtml(question.say)}</p></div>
         </div>
       </div>
       <div class="pitch-actions">
-        <button class="tile" data-pitch-action="hear-question">Hear buyer</button>
+        <button class="tile" data-pitch-action="hear-question">Hear question</button>
         <button class="tile pitch-primary" data-pitch-action="answered">I answered</button>
       </div>
-      <p class="mini-feedback" aria-live="polite">Say the blue answer to the buyer.</p>`;
+      <p class="mini-feedback" aria-live="polite">Say the blue answer out loud.</p>`;
   }
 
   // done
   return `
     ${header("Pitch complete!")}
-    <p class="pitch-coach">You did your whole pitch and answered the buyer. Every crunch creates change!</p>
+    <p class="pitch-coach">You did your whole pitch and answered their questions. Great job, Granola Kid!</p>
     <p class="pitch-goal">Your time: ${formatPitchTime(pitchSession.finalSeconds || 0)}</p>
     <div class="pitch-actions">
       ${buildPitchRecordControls(false)}
@@ -3308,11 +3514,20 @@ function attachPitchHandlers() {
       const feedback = game.querySelector(".mini-feedback");
       const action = button.dataset.pitchAction;
 
-      if (action === "mode-part" || action === "mode-full") {
+      if (action === "mode-part" || action === "mode-full" || action === "mode-read") {
         if (pitchSession.isRecording) await stopPitchRecording();
         resetPitchSession();
-        setPitchMode(action === "mode-full" ? "full" : "part");
+        setPitchMode(action.replace("mode-", ""));
         renderMiniGames();
+        return;
+      }
+
+      if (action === "read-done") {
+        logLearningAttempt("Pitch Practice", "Read my speech", "Read the Summit speech", "Read speech", "Summit speech", true, {
+          card: "Read my speech"
+        });
+        if (feedback) feedback.textContent = "Great reading! Your story is a strong one.";
+        completeExtraGame("pitch", "Pitch Practice is finished.");
         return;
       }
 

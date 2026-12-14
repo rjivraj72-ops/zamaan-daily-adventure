@@ -1324,3 +1324,78 @@ body.a11y-large-text .pitch-coach { font-size: 1.4rem; }
 .mini-game.pitch-card .pitch-lines li {
   overflow-wrap: anywhere;
 }
+
+/* Pitch lines with pause marks (from Zamaan's speech) */
+.mini-game.pitch-card .pitch-lines {
+  display: block;
+  padding: 16px 18px;
+}
+
+.mini-game.pitch-card p.pitch-line {
+  margin: 0;
+  color: #000;
+  font-size: inherit;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.pitch-pause {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  color: #07594d;
+  font-size: 0.85rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pitch-pause::before,
+.pitch-pause::after {
+  content: "";
+  flex: 1;
+  border-top: 2px dashed #8fb8ad;
+}
+
+.pitch-mode-switch {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pitch-mode {
+  font-size: 1rem;
+  padding: 0 6px;
+}
+
+.pitch-speech {
+  max-height: 60vh;
+  overflow-y: auto;
+  margin: 10px 0 14px;
+  padding: 16px 18px;
+  border: 2px solid #10231f;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pitch-speech-section h3 {
+  margin: 18px 0 8px;
+  color: #07594d;
+  font-size: 1.3rem;
+  font-weight: 950;
+}
+
+.pitch-speech-section:first-child h3 {
+  margin-top: 0;
+}
+
+.pitch-speech-paragraph {
+  margin-bottom: 14px;
+  font-size: 1.35rem;
+}
+
+body.a11y-large-text .pitch-speech-paragraph { font-size: 1.6rem; }
+
+.mini-game.pitch-card .coach-chat {
+  max-height: none;
+}

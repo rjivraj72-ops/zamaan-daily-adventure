@@ -69,14 +69,15 @@ This folder is ready to publish with GitHub Pages. Put every file in this folder
 
 ### Pitch Practice
 
-The last Extra Path step helps Zamaan practise a 2-3 minute pitch for The Granola Kid.
+The last Extra Path step helps Zamaan practise a 2-3 minute pitch for The Granola Kid. The pitch is cut from his Sept 17 Summit speech and keeps his own words. The only added line is the closing ask: "Would you like to try some granola?"
 
-- **One part days:** on 5 of every 6 days he practises one part of the pitch (Hello, What we make, Where to buy it, What makes us special, The ask). He can hear Coach, record himself, and listen back.
-- **Full pitch day:** every 6th day he says the whole pitch with a big timer (goal: 2 to 3 minutes), then does a pretend meeting where Coach plays a buyer and asks 2 follow-up questions.
-- He can switch between **One part** and **Full pitch** at any time with the buttons at the top of the card.
+- **My speech:** the full Summit speech, so he can review his whole story. Pause marks show where he takes a breath, matching the gaps in his original speech.
+- **One part (5 of every 6 days):** he practises one part of the pitch (Hello, How it started, Markets to stores, Recognition, Looking forward). He can hear Coach, record himself, and listen back.
+- **Full pitch (every 6th day):** he says the whole pitch with a big timer (goal: 2 to 3 minutes), then does a pretend meeting where Coach asks 2 follow-up questions. Every suggested answer comes from his speech.
+- He can switch between the three at any time with the buttons at the top of the card.
 - Recordings stay on the phone only for that visit. They are not uploaded or synced.
 - Each practice is logged as `Pitch Practice` for the caregiver report.
-- To change his script or the buyer questions, edit `pitchParts` and `pitchMeetingQuestions` near the top of `app.js`. Voice clip scripts are in `elevenlabs-pitch-lines.txt`.
+- To change the pitch, the speech or the questions, edit `pitchParts`, `pitchSpeech` and `pitchMeetingQuestions` near the top of `app.js`. Voice clip scripts are in `elevenlabs-pitch-lines.txt`.
 
 ### Releasing a code change
 
