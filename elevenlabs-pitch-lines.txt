@@ -1,0 +1,17 @@
+Pitch Practice voice lines (record with the Arthur voice, same as the other Coach clips)
+Save each clip in audio/personality/ with the file name shown. Until a clip exists, the app
+plays a general Granola Kid coach line instead.
+
+pitch-hello.mp3     First, say hello and tell them who you are.
+pitch-what.mp3      Now tell them what The Granola Kid makes.
+pitch-where.mp3     Tell them where people can buy your granola.
+pitch-special.mp3   Tell them what makes The Granola Kid special.
+pitch-ask.mp3       Last part! Ask them for something, then say thank you.
+
+Pretend meeting (Coach plays the buyer):
+pitch-q-cost.mp3    How much does your granola cost?
+pitch-q-where.mp3   Where can I buy it?
+pitch-q-who.mp3     Who makes the granola?
+pitch-q-motto.mp3   What is your motto?
+pitch-q-learn.mp3   How can I learn more?
+pitch-q-sample.mp3  Can I try some?

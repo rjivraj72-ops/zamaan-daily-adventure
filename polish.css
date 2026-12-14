@@ -1107,3 +1107,220 @@ audio[data-voice-prompt],
     margin-left: 0;
   }
 }
+
+/* ---------- Pitch Practice (The Granola Kid) ---------- */
+.pitch-card {
+  border-color: rgba(220, 164, 49, 0.4);
+  background: linear-gradient(180deg, #fff, var(--gold-soft));
+}
+
+.pitch-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
+.pitch-mode {
+  min-height: 52px;
+  border: 2px solid #10231f;
+  border-radius: 999px;
+  background: #fff;
+  color: #10231f;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.pitch-mode.selected {
+  background: #10231f;
+  color: #fff;
+}
+
+.pitch-coach {
+  margin: 12px 0 8px;
+  color: #10231f;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.pitch-lines {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 14px;
+  padding: 16px 16px 16px 44px;
+  border: 2px solid #10231f;
+  border-radius: 10px;
+  background: #fff;
+  color: #000;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.pitch-lines li::marker {
+  color: var(--accent-strong);
+  font-weight: 950;
+}
+
+.pitch-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.pitch-actions .tile {
+  min-height: 62px;
+  font-size: 1.1rem;
+}
+
+.pitch-actions .pitch-primary {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.pitch-actions .pitch-record.is-recording {
+  border-color: #a12a2a;
+  background: #a12a2a;
+  color: #fff;
+}
+
+.pitch-goal {
+  margin: 8px 0 12px;
+  color: #10231f;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.pitch-note {
+  margin: 10px 0 0;
+  color: #10231f;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.pitch-recording-dot::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #c62828;
+  vertical-align: -1px;
+  animation: pitch-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pitch-pulse {
+  50% { opacity: 0.3; }
+}
+
+.pitch-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.pitch-segment {
+  padding: 8px 12px;
+  border: 2px solid #c9d6d1;
+  border-radius: 999px;
+  background: #fff;
+  color: #3d4f4a;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.pitch-segment.active {
+  border-color: #10231f;
+  background: #10231f;
+  color: #fff;
+}
+
+.pitch-segment.done {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.pitch-timer {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.pitch-clock {
+  color: #000;
+  font-size: 2.4rem;
+  font-weight: 950;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.pitch-time-track {
+  height: 22px;
+  overflow: hidden;
+  border: 2px solid #10231f;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.pitch-time-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #2e6fb4;
+  transition: width 0.25s linear, background 0.3s;
+}
+
+.pitch-time-track span[data-tone="good"] { background: #07794a; }
+.pitch-time-track span[data-tone="long"] { background: #d99a00; }
+
+.pitch-time-status {
+  margin: 0;
+  color: #10231f;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+body.a11y-large-text .pitch-lines { font-size: 1.85rem; }
+body.a11y-large-text .pitch-coach { font-size: 1.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pitch-recording-dot::before { animation: none; }
+  .pitch-time-track span { transition: none; }
+}
+
+/* Pitch Practice: keep text high-contrast over the general mini-game styles */
+.mini-game.pitch-card p.pitch-coach,
+.mini-game.pitch-card p.pitch-goal,
+.mini-game.pitch-card p.pitch-note,
+.mini-game.pitch-card p.pitch-time-status {
+  color: #10231f;
+}
+
+.mini-game.pitch-card .coach-bubble p {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.mini-game.pitch-card .coach-bubble-bot p {
+  color: #000;
+}
+
+.mini-game.pitch-card .coach-bubble-user {
+  background: #1450b8;
+}
+
+.mini-game.pitch-card .coach-bubble-user p,
+.mini-game.pitch-card .coach-bubble-user span {
+  color: #fff;
+  opacity: 1;
+}
+
+.mini-game.pitch-card .coach-bubble p,
+.mini-game.pitch-card .pitch-lines li {
+  overflow-wrap: anywhere;
+}

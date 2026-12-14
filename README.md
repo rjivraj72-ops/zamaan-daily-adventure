@@ -67,6 +67,17 @@ This folder is ready to publish with GitHub Pages. Put every file in this folder
 - **Fresh questions banner:** shown once whenever a new question set (a new `version` in `question-bank.json`) loads for the first time.
 - **Conversation Coach clips:** topic clips such as `coach-paris-1.mp3` play when they exist and fall back to the general coach line when they don't. Scripts for new clips are in `elevenlabs-new-coach-lines.txt`.
 
+### Pitch Practice
+
+The last Extra Path step helps Zamaan practise a 2-3 minute pitch for The Granola Kid.
+
+- **One part days:** on 5 of every 6 days he practises one part of the pitch (Hello, What we make, Where to buy it, What makes us special, The ask). He can hear Coach, record himself, and listen back.
+- **Full pitch day:** every 6th day he says the whole pitch with a big timer (goal: 2 to 3 minutes), then does a pretend meeting where Coach plays a buyer and asks 2 follow-up questions.
+- He can switch between **One part** and **Full pitch** at any time with the buttons at the top of the card.
+- Recordings stay on the phone only for that visit. They are not uploaded or synced.
+- Each practice is logged as `Pitch Practice` for the caregiver report.
+- To change his script or the buyer questions, edit `pitchParts` and `pitchMeetingQuestions` near the top of `app.js`. Voice clip scripts are in `elevenlabs-pitch-lines.txt`.
+
 ### Releasing a code change
 
 When you change `app.js`, `styles.css`, `refresh.css`, `polish.css` or the HTML pages, bump these together so phones pick the change up:
