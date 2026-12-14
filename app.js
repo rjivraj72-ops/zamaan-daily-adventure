@@ -475,6 +475,8 @@ const pitchParts = [
       "my dad drove me to farmers' markets where I sold my granola.",
       "I got to talk to people,",
       "share my story, and see their excitement when they tried the granola!",
+      "As the business grew, we started working with Hayley at Made Fresh Foods.",
+      "They make our granola using our recipe.",
       "Now,",
       "The Granola Kid is sold in grocery stores, and I get to see it on shelves.",
       "Every time someone buys a bag,",
@@ -514,6 +516,7 @@ const pitchMeetingQuestions = [
   { coach: "How did you start The Granola Kid?", say: "During COVID, my mom needed granola, so I decided to try making it.", voiceFile: "audio/personality/pitch-q-start.mp3" },
   { coach: "Who came up with the name?", say: "My brother Keyaan came up with the name The Granola Kid.", voiceFile: "audio/personality/pitch-q-name.mp3" },
   { coach: "Where did you sell it first?", say: "At first, my dad drove me to farmers' markets where I sold my granola.", voiceFile: "audio/personality/pitch-q-first.mp3" },
+  { coach: "Can you make enough granola for our stores?", say: "Yes! Hayley at Made Fresh Foods makes our granola using our recipe.", voiceFile: "audio/personality/pitch-q-enough.mp3" },
   { coach: "Where can I buy it now?", say: "The Granola Kid is sold in grocery stores.", voiceFile: "audio/personality/pitch-q-where.mp3" },
   { coach: "Have I seen you on the news?", say: "In 2021, I was featured on Global News.", voiceFile: "audio/personality/pitch-q-news.mp3" },
   { coach: "What do you want to do next?", say: "I want to keep growing my business and reaching more stores.", voiceFile: "audio/personality/pitch-q-next.mp3" }
