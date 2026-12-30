@@ -4505,7 +4505,7 @@ if (quickSettingsButton && quickSettingsPanel) {
 }
 
 // ---------- Notices: new questions, new app version ----------
-const APP_VERSION = "2026-12-13-pitch";
+const APP_VERSION = "2026-12-29-nav";
 
 function showNotice(id, message, actionLabel, onAction) {
   if (document.getElementById(id)) return;

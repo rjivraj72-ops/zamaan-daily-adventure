@@ -931,3 +931,11 @@ body.a11y-high-contrast .notice-banner {
   background: #000;
   outline: 2px solid #fff;
 }
+
+/* ---------- Top tabs scroll with the page ----------
+   The Adventure / Caregiver tabs used to stay pinned (sticky) and float over content
+   such as the Pitch Practice timer. They now sit at the top of the page and scroll away. */
+.app-nav {
+  position: relative;
+  top: auto;
+}
