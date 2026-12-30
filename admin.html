@@ -8,12 +8,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Daily Adventure">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <link rel="manifest" href="manifest.webmanifest?v=20261229-nav">
+    <link rel="manifest" href="manifest.webmanifest?v=20261229-dash">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
-    <link rel="stylesheet" href="styles.css?v=20261229-nav">
-    <link rel="stylesheet" href="polish.css?v=20261229-nav" data-ui-polish="production">
-    <link rel="stylesheet" href="refresh.css?v=20261229-nav">
+    <link rel="stylesheet" href="styles.css?v=20261229-dash">
+    <link rel="stylesheet" href="polish.css?v=20261229-dash" data-ui-polish="production">
+    <link rel="stylesheet" href="refresh.css?v=20261229-dash">
   </head>
   <body class="caregiver-page admin-page">
     <section class="pin-gate" id="pinGate" aria-labelledby="pin-title">
@@ -57,56 +57,59 @@
         <div>
           <p class="eyebrow">Admin</p>
           <h1 id="admin-title">Admin & setup</h1>
-          <p>Manage settings, sync, accessibility, and new question generation in one place.</p>
+          <p>Settings for Zamaan's app. Tap Save changes when you're done.</p>
         </div>
       </section>
 
       <section class="caregiver-panel" id="caregiver-panel">
-        <section class="learning-settings caregiver-settings" aria-labelledby="app-settings-title">
-          <h3 id="app-settings-title">App settings</h3>
+        <section class="learning-settings caregiver-settings admin-card" aria-labelledby="app-settings-title">
+          <h3 id="app-settings-title">Learning</h3>
+          <label>
+            Difficulty level
+            <select id="difficultyInput">
+              <option value="1">Level 1 - more support</option>
+              <option value="2">Level 2 - current level</option>
+              <option value="3">Level 3 - more challenge</option>
+            </select>
+          </label>
+          <label class="toggle-setting">
+            <input id="focusModeInput" type="checkbox" checked>
+            <span>
+              Focus Mode
+              <small>Extra games unlock after the 12 daily rounds.</small>
+            </span>
+          </label>
+          <p class="admin-note">New questions arrive automatically on the 1st and 15th of each month as a pull request on GitHub. Merge it to give Zamaan the new set.</p>
+        </section>
+
+        <section class="learning-settings caregiver-settings admin-card" aria-labelledby="personal-title">
+          <h3 id="personal-title">Messages &amp; access</h3>
           <div class="settings-grid">
             <label>
-              Difficulty level
-              <select id="difficultyInput">
-                <option value="1">Level 1 - more support</option>
-                <option value="2">Level 2 - current level</option>
-                <option value="3">Level 3 - more challenge</option>
-              </select>
-            </label>
-            <label>
-              Name shown in greeting
+              Name in greeting
               <input id="nameInput" type="text" value="Zamaan">
-            </label>
-            <label>
-              Talk Time prompt
-              <input id="promptInput" type="text" value="What is one thing you want to do today?">
-            </label>
-            <label>
-              Encouraging message
-              <input id="messageInput" type="text" value="Great job. You finished today's adventure.">
             </label>
             <label>
               App PIN
               <input id="pinInput" type="password" inputmode="numeric" maxlength="8" value="1234">
             </label>
             <label>
-              WhatsApp update number
+              Talk Time question
+              <input id="promptInput" type="text" value="What is one thing you want to do today?">
+            </label>
+            <label>
+              Finish message
+              <input id="messageInput" type="text" value="Great job. You finished today's adventure.">
+            </label>
+            <label>
+              WhatsApp number for his "I finished" message
               <input id="whatsappPhoneInput" type="tel" inputmode="tel" placeholder="Optional. Example: 16045551234">
             </label>
           </div>
-          <label class="toggle-setting">
-            <input id="focusModeInput" type="checkbox" checked>
-            <span>
-              Focus Mode
-              <small>Keep extra games locked until the 12 daily rounds are finished.</small>
-            </span>
-          </label>
-          <p>Difficulty changes the challenge level, not the number of daily rounds.</p>
         </section>
 
-        <section class="learning-settings caregiver-settings" aria-labelledby="accessibility-title">
-          <h3 id="accessibility-title">Accessibility & comfort</h3>
-          <p>Adjust the app for focus, readability, sound, and sensory comfort.</p>
+        <section class="learning-settings caregiver-settings admin-card" aria-labelledby="accessibility-title">
+          <h3 id="accessibility-title">Accessibility</h3>
           <label class="toggle-setting">
             <input id="largeTextInput" type="checkbox">
             <span>
@@ -144,9 +147,9 @@
           </label>
         </section>
 
-        <section class="sync-settings advanced-settings" aria-labelledby="sync-title">
-          <h3 id="sync-title">Sync setup</h3>
-          <p>Use this when setting up a phone, fixing sync, or testing the private Google Sheet connection.</p>
+        <details class="dash-details admin-sync">
+          <summary id="sync-title">Sync setup <small>for a new phone or fixing sync</small></summary>
+          <div class="sync-settings advanced-settings">
           <label>
             Sync web app URL
             <input id="syncUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
@@ -171,33 +174,13 @@
           <p class="sync-note">Only send setup links or codes to family. They connect the phone to your private Sheet.</p>
           <p class="sync-status" id="lastSyncStatus">Last synced: never</p>
           <p class="sync-status" id="syncStatus">Sync is not set up yet.</p>
-        </section>
-
-        <section class="parent-view" aria-labelledby="question-generator-title">
-          <div class="ai-prompt-panel" id="questionGeneratorPanel">
-            <div>
-              <h3 id="question-generator-title">Create New Questions</h3>
-              <p>For an on-demand set right now: use this prompt with ChatGPT (or the same prompt on Claude.ai) and paste the result into question-bank.json yourself. Automatic rotation (below) handles the every-two-weeks refresh on its own.</p>
-            </div>
-            <div class="question-cycle-reminder">
-              <strong>Automatic rotation:</strong> once the GitHub setup in the README is done, a Pull Request opens on the 1st and 15th of each month for you to review and merge. Use the manual option below anytime you want a fresh set right away.
-            </div>
-            <div class="ai-actions">
-              <button id="copyQuestionGeneratorPromptStatic" class="secondary-button" type="button">Copy ChatGPT prompt</button>
-              <a class="button-link secondary-button" href="question-generator-prompt.txt" target="_blank" rel="noopener">Open prompt file</a>
-            </div>
-            <label>
-              ChatGPT Prompt
-              <textarea id="questionGeneratorPromptPreviewStatic" rows="6" readonly>Tap copy to load the question generator prompt.</textarea>
-            </label>
           </div>
-          <p class="sync-status" id="parentViewStatus">Admin is ready.</p>
-        </section>
+        </details>
 
         <div class="caregiver-actions">
-          <a class="button-link secondary-button" href="caregiver.html">Back to Parent Dashboard</a>
+          <a class="button-link secondary-button" href="caregiver.html">Parent dashboard</a>
           <button id="lockApp" class="secondary-button">Lock admin</button>
-          <button id="resetProgress" class="secondary-button danger-lite">Reset today's local progress</button>
+          <button id="resetProgress" class="secondary-button danger-lite admin-reset">Reset today's progress on this phone</button>
         </div>
       </section>
 
@@ -212,24 +195,6 @@
     <p id="reportSummary" hidden></p>
     <div id="reportList" hidden></div>
 
-    <script src="app.js?v=20261229-nav"></script>
-    <script>
-      document.addEventListener("click", async (event) => {
-        if (event.target && event.target.id === "copyQuestionGeneratorPromptStatic") {
-          const status = document.querySelector("#parentViewStatus");
-          const preview = document.querySelector("#questionGeneratorPromptPreviewStatic");
-          try {
-            const response = await fetch("question-generator-prompt.txt?v=" + Date.now());
-            if (!response.ok) throw new Error("Prompt file not found");
-            const prompt = await response.text();
-            if (preview) preview.value = prompt;
-            await navigator.clipboard.writeText(prompt);
-            if (status) status.textContent = "Question generator prompt copied. Paste it into ChatGPT.";
-          } catch {
-            if (status) status.textContent = "Open the prompt file and copy it manually.";
-          }
-        }
-      });
-    </script>
+    <script src="app.js?v=20261229-dash"></script>
   </body>
 </html>

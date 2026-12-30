@@ -8,12 +8,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Daily Adventure">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <link rel="manifest" href="manifest.webmanifest?v=20261229-nav">
+    <link rel="manifest" href="manifest.webmanifest?v=20261229-dash">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
-    <link rel="stylesheet" href="styles.css?v=20261229-nav">
-    <link rel="stylesheet" href="polish.css?v=20261229-nav" data-ui-polish="production">
-    <link rel="stylesheet" href="refresh.css?v=20261229-nav">
+    <link rel="stylesheet" href="styles.css?v=20261229-dash">
+    <link rel="stylesheet" href="polish.css?v=20261229-dash" data-ui-polish="production">
+    <link rel="stylesheet" href="refresh.css?v=20261229-dash">
   </head>
   <body class="caregiver-page">
     <section class="pin-gate" id="pinGate" aria-labelledby="pin-title">
@@ -52,48 +52,36 @@
         <a class="active" href="caregiver.html"><span class="nav-long">Parent Dashboard</span><span class="nav-short">Parent</span></a>
         <a href="admin.html"><span class="nav-long">Admin & Setup</span><span class="nav-short">Admin</span></a>
       </nav>
-      <section class="caregiver-hero" aria-labelledby="caregiver-title">
+      <section class="caregiver-hero dash-hero" aria-labelledby="caregiver-title">
         <div>
           <p class="eyebrow">Caregiver</p>
           <h1 id="caregiver-title">Parent dashboard</h1>
-          <p>See how Zamaan is doing, read his Talk Time answers, and review what to practice next.</p>
+        </div>
+        <div class="dash-refresh">
+          <button id="loadParentView" class="secondary-button compact-button" type="button">Refresh</button>
+          <p class="sync-status dash-status" id="parentViewStatus" aria-live="polite">Loading Zamaan's progress...</p>
         </div>
       </section>
 
-      <section class="caregiver-panel" id="caregiver-panel">
-        <section class="caregiver-report priority-panel" aria-labelledby="report-title">
-          <div>
-            <p class="eyebrow">Today</p>
-            <h3 id="report-title">Today's progress on this phone</h3>
-          </div>
-          <p id="reportSummary">No rounds completed yet.</p>
-          <div class="report-list" id="reportList"></div>
-        </section>
+      <section class="caregiver-panel dash-panel" id="caregiver-panel">
+        <div class="parent-view-results" id="parentViewResults"></div>
 
-        <section class="parent-view" aria-labelledby="parent-view-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">Google Sheet</p>
-              <h3 id="parent-view-title">Shared parent view</h3>
-            </div>
-            <button id="loadParentView" class="secondary-button compact-button" type="button">Refresh</button>
+        <details class="dash-details dash-phone">
+          <summary>Today on this phone</summary>
+          <div class="caregiver-report" aria-labelledby="report-title">
+            <h3 id="report-title" class="visually-hidden">Today's progress on this phone</h3>
+            <p id="reportSummary">No rounds completed yet.</p>
+            <div class="report-list" id="reportList"></div>
           </div>
-          <p>Load Zamaan's latest progress, Talk Time answers, and practice suggestions from the private Google Sheet.</p>
-          <label>
-            Optional parent note
-            <textarea id="parentNoteInput" rows="3" placeholder="Example: Needed help with his versus my."></textarea>
-          </label>
-          <p class="sync-status" id="parentViewStatus">Parent view has not loaded yet.</p>
-          <div class="parent-view-results" id="parentViewResults"></div>
-        </section>
+        </details>
 
         <div class="caregiver-actions">
-          <a class="button-link secondary-button" href="admin.html">Open Admin & Setup</a>
-          <button id="lockApp" class="secondary-button">Lock parent dashboard</button>
+          <a class="button-link secondary-button" href="admin.html">Admin &amp; Setup</a>
+          <button id="lockApp" class="secondary-button">Lock dashboard</button>
         </div>
       </section>
     </main>
 
-    <script src="app.js?v=20261229-nav"></script>
+    <script src="app.js?v=20261229-dash"></script>
   </body>
 </html>

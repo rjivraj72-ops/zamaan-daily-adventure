@@ -1396,7 +1396,6 @@ const calendarPanel = document.querySelector(".calendar-panel");
 const completionPanel = document.querySelector("#completionPanel");
 const sendCompletionUpdate = document.querySelector("#sendCompletionUpdate");
 const shareCompletionUpdate = document.querySelector("#shareCompletionUpdate");
-const parentNoteInput = document.querySelector("#parentNoteInput");
 const hasDailyPage = Boolean(document.querySelector("[data-complete-talk]"));
 
 let memoryPicks = [];
@@ -1750,7 +1749,7 @@ async function loadParentViewData() {
     latestParentViewData = data;
     renderParentView(data);
     if (parentViewStatus) {
-      parentViewStatus.textContent = `Loaded ${formatShortDateTime(data.updatedAt)}.`;
+      parentViewStatus.textContent = `Updated ${formatShortDateTime(data.updatedAt)}`;
     }
   } catch (error) {
     console.error("Daily Adventure: could not load parent view.", error);
@@ -2189,9 +2188,6 @@ function updateGreeting() {
     soundToggle.textContent = enabled ? "Sound on" : "Sound off";
     soundToggle.setAttribute("aria-pressed", String(enabled));
   }
-  if (parentNoteInput) {
-    parentNoteInput.value = localStorage.getItem("dailyAdventureParentNote") || "";
-  }
   if (promptInput) {
     promptInput.value = state.talkPrompt;
   }
@@ -2409,326 +2405,106 @@ function renderParentView(data) {
   const today = data.today;
   const weeklyTrend = data.weeklyTrend || {};
   const comparison = data.weeklyComparison || {};
+  const dashboard = data.dashboard || {};
+
+  const trend = (current, previous, isPercent) => {
+    const now = parseFloat(String(current).replace("%", "")) || 0;
+    const before = parseFloat(String(previous).replace("%", "")) || 0;
+    const label = `Last week: ${escapeHtml(previous ?? 0)}`;
+    if (now > before) return `<span class="dash-trend up">▲ ${label}</span>`;
+    if (now < before) return `<span class="dash-trend down">▼ ${label}</span>`;
+    return `<span class="dash-trend">${label}</span>`;
+  };
+
   const todayHtml = today
     ? `
-      <article class="parent-card parent-card-large highlight">
-        <small>Today</small>
-        <strong>${escapeHtml(today.rounds)} of ${totalRounds} rounds · ${escapeHtml(today.status)}</strong>
-        <span>Mood: ${escapeHtml(today.mood || "Not picked yet")}</span>
-        <span>Plan: ${escapeHtml(today.plan || "Daily Adventure")}</span>
-        <span>Last completed: ${escapeHtml(today.lastCompleted || "Not yet")}</span>
-      </article>
-    `
+      <section class="dash-card dash-today" aria-labelledby="dashTodayTitle">
+        <h2 id="dashTodayTitle">Today</h2>
+        <p class="dash-big">${escapeHtml(today.rounds)} of ${totalRounds} rounds</p>
+        <p class="dash-meta">${escapeHtml(today.status)}${today.mood ? ` · Mood: ${escapeHtml(today.mood)}` : ""}${today.lastCompleted ? ` · Last: ${escapeHtml(today.lastCompleted)}` : ""}</p>
+      </section>`
     : `
-      <article class="parent-card parent-card-large highlight">
-        <small>Today</small>
-        <strong>No shared Sheet data for today yet.</strong>
-        <span>Once Zamaan completes a round on a synced device, it will appear here.</span>
-      </article>
-    `;
+      <section class="dash-card dash-today" aria-labelledby="dashTodayTitle">
+        <h2 id="dashTodayTitle">Today</h2>
+        <p class="dash-big">No rounds yet</p>
+        <p class="dash-meta">His progress shows here once he finishes a round.</p>
+      </section>`;
 
-  const dailyHtml = (data.recentDaily || []).length
-    ? data.recentDaily.map((day) => `
-      <span class="parent-day ${day.status === "Complete" ? "complete" : "started"}">
-        <strong>${escapeHtml(day.date.slice(5))}</strong>
-        <small>${escapeHtml(day.rounds)}/${totalRounds}</small>
-      </span>
-    `).join("")
-    : `<p class="parent-empty">No recent daily summaries yet.</p>`;
+  const daysHtml = (data.recentDaily || []).length
+    ? `<div class="dash-days" aria-label="Last 7 days">${data.recentDaily.map((day) => {
+        const date = new Date(`${day.date}T12:00:00`);
+        const weekday = Number.isNaN(date.getTime()) ? day.date.slice(5) : date.toLocaleDateString(undefined, { weekday: "short" });
+        const status = day.status === "Complete" ? "complete" : "started";
+        return `<span class="dash-day ${status}" aria-label="${escapeHtml(weekday)}: ${escapeHtml(day.rounds)} of ${totalRounds} rounds"><strong>${escapeHtml(weekday)}</strong><small>${escapeHtml(day.rounds)}/${totalRounds}</small></span>`;
+      }).join("")}</div>`
+    : "";
+
+  const weekHtml = `
+    <section class="dash-card" aria-labelledby="dashWeekTitle">
+      <h2 id="dashWeekTitle">This week</h2>
+      <div class="dash-stats">
+        <div class="dash-stat"><small>Rounds</small><strong>${escapeHtml(comparison.currentRounds ?? weeklyTrend.rounds ?? 0)}</strong>${trend(comparison.currentRounds, comparison.previousRounds)}</div>
+        <div class="dash-stat"><small>Full days</small><strong>${escapeHtml(comparison.currentCompleteDays ?? weeklyTrend.completeDays ?? 0)}</strong>${trend(comparison.currentCompleteDays, comparison.previousCompleteDays)}</div>
+        <div class="dash-stat"><small>Accuracy</small><strong>${escapeHtml(comparison.currentAccuracy || dashboard.attemptAccuracy || "0%")}</strong>${trend(comparison.currentAccuracy, comparison.previousAccuracy || "0%")}</div>
+        <div class="dash-stat"><small>Talk Time</small><strong>${escapeHtml(weeklyTrend.talkAnswers || 0)}</strong><span class="dash-trend">answers</span></div>
+      </div>
+      ${daysHtml}
+    </section>`;
+
+  const practiceItems = (data.practiceNext || []).slice(0, 3);
+  const practiceHtml = practiceItems.length
+    ? practiceItems.map((item) => `
+      <article class="dash-practice">
+        <strong>${escapeHtml(item.skillArea)}</strong>
+        <span class="dash-practice-q">${escapeHtml(item.questionText)} <em>${escapeHtml(item.accuracy || "0%")}</em></span>
+        <p>${escapeHtml(item.nextPracticeActivity)}</p>
+      </article>`).join("")
+    : (data.needsPractice || []).length
+      ? data.needsPractice.slice(0, 3).map((item) => `
+        <article class="dash-practice">
+          <strong>${escapeHtml(item.title)}</strong>
+          <span class="dash-practice-q">${escapeHtml(item.detail)}</span>
+        </article>`).join("")
+      : `<p class="dash-empty">Nothing to flag yet. Keep playing and this fills in.</p>`;
 
   const talkHtml = (data.recentTalk || []).length
     ? data.recentTalk.slice(0, 2).map((item) => `
-      <article class="parent-list-item">
-        <strong>${escapeHtml(item.date)} · ${escapeHtml(item.responseType)}</strong>
-        <span>${escapeHtml(item.prompt)}</span>
-        <em>${escapeHtml(item.answer || "No typed answer")}</em>
-      </article>
-    `).join("")
-    : `<p class="parent-empty">No Talk Time answers yet.</p>`;
+      <article class="dash-talk">
+        <small>${escapeHtml(item.prompt)}</small>
+        <p>“${escapeHtml(item.answer || "No typed answer")}”</p>
+      </article>`).join("")
+    : `<p class="dash-empty">No Talk Time answers yet.</p>`;
 
-  const attemptsHtml = (data.learningAttempts || []).length
-    ? data.learningAttempts.slice(0, 4).map((item) => `
-      <article class="parent-list-item">
-        <strong>${escapeHtml(item.game)}</strong>
-        <span>${escapeHtml(item.correct)} correct out of ${escapeHtml(item.attempts)} attempts · ${escapeHtml(item.accuracy)}</span>
-      </article>
-    `).join("")
-    : `<p class="parent-empty">No extra learning-game attempts yet.</p>`;
+  const simpleRows = (items, row) => items.length
+    ? `<ul class="dash-rows">${items.map(row).join("")}</ul>`
+    : `<p class="dash-empty">Nothing yet.</p>`;
 
-  const needsPracticeHtml = (data.needsPractice || []).map((item) => `
-    <article class="practice-item">
-      <strong>${escapeHtml(item.title)}</strong>
-      <span>${escapeHtml(item.detail)}</span>
-    </article>
-  `).join("");
-
-  const practiceNextHtml = (data.practiceNext || []).length
-    ? data.practiceNext.slice(0, 3).map((item) => `
-      <article class="practice-next-card">
-        <div>
-          <small>${escapeHtml(item.masteryStatus)} · Priority ${escapeHtml(item.priorityScore)}</small>
-          <strong>${escapeHtml(item.skillArea)}: ${escapeHtml(item.questionText)}</strong>
-          <span>${escapeHtml(item.correct || 0)} correct out of ${escapeHtml(item.attempts || 0)} attempts · ${escapeHtml(item.accuracy || "0%")}</span>
-        </div>
-        <p>${escapeHtml(item.nextPracticeActivity)}</p>
-      </article>
-    `).join("")
-    : `<p class="parent-empty">No priority practice yet. Complete a few learning games to build this list.</p>`;
-
-  const skillTrendsHtml = (data.skillTrends || []).length
-    ? data.skillTrends.map((item) => `
-      <article class="parent-list-item">
-        <strong>${escapeHtml(item.skill)}</strong>
-        <span>${escapeHtml(item.correct)} correct out of ${escapeHtml(item.attempts)} attempts · ${escapeHtml(item.accuracy)}</span>
-      </article>
-    `).join("")
-    : `<p class="parent-empty">No skill-level attempts in the last 7 days yet.</p>`;
-
-  const missedQuestionsHtml = (data.missedQuestions || []).length
-    ? data.missedQuestions.map((item) => `
-      <article class="parent-list-item missed-item">
-        <strong>${escapeHtml(item.skill)}</strong>
-        <span>${escapeHtml(item.prompt)}</span>
-        <small>${escapeHtml(item.misses)} missed attempt${Number(item.misses) === 1 ? "" : "s"}</small>
-      </article>
-    `).join("")
-    : `<p class="parent-empty">No missed-question pattern yet.</p>`;
+  const detailsHtml = `
+    <details class="dash-details">
+      <summary>More detail</summary>
+      <h3>Games</h3>
+      ${simpleRows(data.learningAttempts || [], (item) => `<li><span>${escapeHtml(item.game)}</span><strong>${escapeHtml(item.accuracy)}</strong></li>`)}
+      <h3>Skills (last 7 days)</h3>
+      ${simpleRows(data.skillTrends || [], (item) => `<li><span>${escapeHtml(item.skill)}</span><strong>${escapeHtml(item.accuracy)}</strong></li>`)}
+      <h3>Questions he missed</h3>
+      ${simpleRows(data.missedQuestions || [], (item) => `<li><span>${escapeHtml(item.prompt)}</span><strong>${escapeHtml(item.misses)}×</strong></li>`)}
+    </details>`;
 
   parentViewResults.innerHTML = `
-    <div class="parent-summary-grid">
-      ${todayHtml}
-      <article class="parent-card">
-        <small>Last 7 days</small>
-        <strong>${escapeHtml(weeklyTrend.completeDays || 0)} complete days</strong>
-        <span>${escapeHtml(weeklyTrend.rounds || 0)} rounds completed</span>
-        <span>${escapeHtml(weeklyTrend.talkAnswers || 0)} recent Talk Time answers</span>
-      </article>
-      <article class="parent-card">
-        <small>Learning games</small>
-        <strong>${escapeHtml(data.dashboard.attemptAccuracy)} accuracy</strong>
-        <span>${escapeHtml(data.dashboard.correctAttempts)} correct out of ${escapeHtml(data.dashboard.totalAttempts)} attempts</span>
-      </article>
-    </div>
-    <div class="parent-list practice-list">
-      <h4>Needs Practice</h4>
-      ${needsPracticeHtml}
-    </div>
-    <div class="parent-list practice-next-list">
-      <h4>What to Practice Next</h4>
-      ${practiceNextHtml}
-    </div>
-    <div class="weekly-comparison">
-      <h4>This Week vs Last Week</h4>
-      <div class="comparison-grid">
-        <article><small>Rounds</small><strong>${escapeHtml(comparison.currentRounds || 0)}</strong><span>Last week: ${escapeHtml(comparison.previousRounds || 0)}</span></article>
-        <article><small>Complete days</small><strong>${escapeHtml(comparison.currentCompleteDays || 0)}</strong><span>Last week: ${escapeHtml(comparison.previousCompleteDays || 0)}</span></article>
-        <article><small>Game accuracy</small><strong>${escapeHtml(comparison.currentAccuracy || "0%")}</strong><span>Last week: ${escapeHtml(comparison.previousAccuracy || "0%")}</span></article>
-      </div>
-    </div>
-    <div class="parent-list">
-      <h4>7-Day Check</h4>
-      <div class="parent-days">
-      ${dailyHtml}
-      </div>
-    </div>
-    <div class="parent-list">
-      <h4>Recent Talk Time</h4>
+    ${todayHtml}
+    ${weekHtml}
+    <section class="dash-card" aria-labelledby="dashPracticeTitle">
+      <h2 id="dashPracticeTitle">Practise at home</h2>
+      ${practiceHtml}
+    </section>
+    <section class="dash-card" aria-labelledby="dashTalkTitle">
+      <h2 id="dashTalkTitle">Talk Time</h2>
       ${talkHtml}
-    </div>
-    <div class="parent-list">
-      <h4>Learning Games</h4>
-      ${attemptsHtml}
-    </div>
-    <div class="parent-list">
-      <h4>Skill Trends</h4>
-      ${skillTrendsHtml}
-    </div>
-    <div class="parent-list">
-      <h4>Questions to Review</h4>
-      ${missedQuestionsHtml}
-    </div>
-    <div class="ai-prompt-panel">
-      <div>
-        <h4>Weekly AI Summary</h4>
-        <p>Copy this prompt, then open ChatGPT to continue the parent progress thread.</p>
-      </div>
-      <div class="ai-actions">
-        <button id="copyWeeklyPrompt" class="secondary-button" type="button">Copy weekly AI prompt</button>
-        <a class="button-link secondary-button ai-open-link" href="chatgpt://" data-ai-target="chatgpt">Open ChatGPT app</a>
-      </div>
-      <div class="ai-fallback-actions">
-        <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT web fallback</a>
-      </div>
-      <textarea id="weeklyPromptPreview" rows="5" readonly>${escapeHtml(buildWeeklyAiPrompt(data))}</textarea>
-    </div>
+    </section>
+    ${detailsHtml}
   `;
 }
 
-function buildQuestionGeneratorPanel() {
-  return `
-    <div class="ai-prompt-panel">
-      <div>
-        <h4>Create New Questions</h4>
-        <p>Use this when you want ChatGPT to create the next set of questions. The app automatically rotates through the question file that is already uploaded.</p>
-      </div>
-      <div class="question-cycle-reminder">
-        <strong>Parent reminder:</strong> Start a fresh question set every 2 weeks, or sooner if Zamaan is mastering the current set.
-      </div>
-      <div class="ai-actions">
-        <button id="copyQuestionGeneratorPrompt" class="secondary-button" type="button">Copy ChatGPT prompt</button>
-        <a class="button-link secondary-button" href="question-generator-prompt.txt" target="_blank" rel="noopener">Open prompt file</a>
-      </div>
-      <label>
-        ChatGPT Prompt
-        <textarea id="questionGeneratorPromptPreview" rows="6" readonly>Tap copy to load the question generator prompt.</textarea>
-      </label>
-    </div>
-  `;
-}
-
-function buildWeeklyAiPrompt(data) {
-  const dashboard = data.dashboard || {};
-  const weeklyTrend = data.weeklyTrend || {};
-  const today = data.today;
-  const needsPractice = data.needsPractice || [];
-  const recentDaily = data.recentDaily || [];
-  const recentTalk = data.recentTalk || [];
-  const learningAttempts = data.learningAttempts || [];
-  const comparison = data.weeklyComparison || {};
-  const skillTrends = data.skillTrends || [];
-  const missedQuestions = data.missedQuestions || [];
-  const practiceNext = data.practiceNext || [];
-  const masteryStrengths = data.masteryStrengths || [];
-  const parentNote = localStorage.getItem("dailyAdventureParentNote") || "No parent note added.";
-
-  return [
-    "You are helping Zamaan's mom and dad understand his Daily Adventure learning progress.",
-    "Please use a warm, practical parent-friendly tone. Avoid diagnostic language. Focus on patterns, encouragement, and simple next steps.",
-    "Use Skill Mastery first when choosing strengths and practice areas. Practice areas should come from the highest priority_score items, considering mastery_status.",
-    "",
-    "Please provide:",
-    "1. A short weekly progress summary.",
-    "2. Three strengths, using Strong or Mastered skill_mastery items when available.",
-    "3. Two practice areas, chosen from the highest priority_score skill_mastery items.",
-    "4. Patterns in Talk Time, Money Math, Spanish, and Family Words/Pronouns.",
-    "5. Top 2 home activities for next week, using next_practice_activity from the priority skills.",
-    "",
-    "Dashboard:",
-    `- Total rounds completed: ${dashboard.totalRounds || 0}`,
-    `- Completed days overall: ${dashboard.completedDays || 0}`,
-    `- Overall completion rate: ${dashboard.completionRate || "0%"}`,
-    `- Learning game attempts: ${dashboard.totalAttempts || 0}`,
-    `- Learning game correct: ${dashboard.correctAttempts || 0}`,
-    `- Learning game accuracy: ${dashboard.attemptAccuracy || "0%"}`,
-    "",
-    "Last 7 days:",
-    `- Days with activity: ${weeklyTrend.daysUsed || 0}`,
-    `- Complete days: ${weeklyTrend.completeDays || 0}`,
-    `- Rounds completed: ${weeklyTrend.rounds || 0}`,
-    `- Recent Talk Time answers: ${weeklyTrend.talkAnswers || 0}`,
-    `- Previous week rounds: ${comparison.previousRounds || 0}`,
-    `- Previous week game accuracy: ${comparison.previousAccuracy || "0%"}`,
-    "",
-    "Parent note:",
-    `- ${parentNote}`,
-    "",
-    "Today:",
-    today
-      ? `- ${today.date}: ${today.rounds} of ${totalRounds} rounds, ${today.status}, mood ${today.mood || "not picked"}, plan ${today.plan || "Daily Adventure"}`
-      : "- No synced data for today yet.",
-    "",
-    "Needs practice shown in the app:",
-    formatPromptList(needsPractice, (item) => `- ${item.title}: ${item.detail}`),
-    "",
-    "Skill Mastery Strengths:",
-    formatPromptList(masteryStrengths, (item) => `- ${item.skillArea}: ${item.questionText} | ${item.masteryStatus}, ${item.accuracy}, ${item.attempts} attempts`),
-    "",
-    "Skill Mastery Practice Priorities:",
-    formatPromptList(practiceNext, (item) => `- ${item.skillArea}: ${item.questionText} | ${item.masteryStatus}, ${item.accuracy}, priority ${item.priorityScore} | Parent activity: ${item.nextPracticeActivity}`),
-    "",
-    "Recent daily detail:",
-    formatPromptList(recentDaily, (day) => `- ${day.date}: ${day.rounds} of ${totalRounds} rounds, ${day.status}, ${day.completion} complete`),
-    "",
-    "Recent Talk Time:",
-    formatPromptList(recentTalk, (item) => `- ${item.date}: Prompt: ${item.prompt} | Answer: ${item.answer || "No typed answer"} | Type: ${item.responseType}`),
-    "",
-    "Learning game attempts:",
-    formatPromptList(learningAttempts, (item) => `- ${item.game}: ${item.correct} correct out of ${item.attempts}, accuracy ${item.accuracy}`),
-    "",
-    "Skill trends this week:",
-    formatPromptList(skillTrends, (item) => `- ${item.skill}: ${item.correct} correct out of ${item.attempts}, accuracy ${item.accuracy}`),
-    "",
-    "Frequently missed questions:",
-    formatPromptList(missedQuestions, (item) => `- ${item.skill}: ${item.prompt} | Misses: ${item.misses}`)
-  ].join("\n");
-}
-
-function formatPromptList(items, formatter) {
-  if (!items.length) return "- No data yet.";
-  return items.map(formatter).join("\n");
-}
-
-async function copyWeeklyPrompt() {
-  return copyWeeklyPromptText("Weekly AI prompt copied. Paste it into your ChatGPT project.");
-}
-
-async function copyWeeklyPromptText(successMessage) {
-  if (!latestParentViewData) {
-    if (parentViewStatus) {
-      parentViewStatus.textContent = "Load parent view first, then copy the weekly AI prompt.";
-    }
-    return false;
-  }
-
-  const prompt = buildWeeklyAiPrompt(latestParentViewData);
-  const preview = document.querySelector("#weeklyPromptPreview");
-  if (preview) {
-    preview.value = prompt;
-  }
-
-  try {
-    await copyTextToClipboard(prompt);
-    if (parentViewStatus) {
-      parentViewStatus.textContent = successMessage;
-    }
-    return true;
-  } catch (error) {
-    console.error("Daily Adventure: could not copy the weekly AI prompt.", error);
-    if (parentViewStatus) {
-      parentViewStatus.textContent = "Prompt is ready below. Select it and copy it manually.";
-    }
-    return false;
-  }
-}
-
-async function copyQuestionGeneratorPrompt() {
-  try {
-    const response = await fetch(`question-generator-prompt.txt?v=${Date.now()}`);
-    if (!response.ok) throw new Error("Prompt file not found");
-    const prompt = await response.text();
-    const preview = document.querySelector("#questionGeneratorPromptPreview");
-    if (preview) {
-      preview.value = prompt;
-    }
-    await copyTextToClipboard(prompt);
-    if (parentViewStatus) {
-      parentViewStatus.textContent = "Question generator prompt copied. Paste it into ChatGPT or Gemini.";
-    }
-    return true;
-  } catch (error) {
-    console.error("Daily Adventure: could not load the question generator prompt.", error);
-    if (parentViewStatus) {
-      parentViewStatus.textContent = "Could not load the question generator prompt. Open question-generator-prompt.txt from GitHub.";
-    }
-    return false;
-  }
-}
-
-function copyPromptForAiAssistant(target) {
-  copyWeeklyPromptText(
-    "Weekly AI prompt copied. Trying to open the ChatGPT app."
-  );
-}
 
 function escapeHtml(value) {
   return String(value)
@@ -4220,9 +3996,6 @@ if (saveSettings) {
       reduceMotion: Boolean(reduceMotionInput?.checked),
       replayAudio: replayAudioInput ? replayAudioInput.checked : true
     });
-    if (parentNoteInput) {
-      localStorage.setItem("dailyAdventureParentNote", parentNoteInput.value.trim());
-    }
     state.talkPrompt = promptInput?.value.trim() || defaultState.talkPrompt;
     state.message = messageInput?.value.trim() || defaultState.message;
     saveAppPin(pinInput?.value.replace(/\D/g, "").slice(0, 8) || "1234");
@@ -4276,27 +4049,6 @@ if (loadParentView) {
   loadParentView.addEventListener("click", loadParentViewData);
 }
 
-if (parentViewResults) {
-  parentViewResults.addEventListener("click", (event) => {
-    if (event.target?.id === "copyWeeklyPrompt") {
-      copyWeeklyPrompt();
-    }
-    if (event.target?.id === "copyQuestionGeneratorPrompt") {
-      copyQuestionGeneratorPrompt();
-    }
-    const aiLink = event.target?.closest?.("[data-ai-target]");
-    if (aiLink) {
-      if (!latestParentViewData) {
-        event.preventDefault();
-        if (parentViewStatus) {
-          parentViewStatus.textContent = "Load parent view first, then open ChatGPT.";
-        }
-        return;
-      }
-      copyPromptForAiAssistant(aiLink.dataset.aiTarget);
-    }
-  });
-}
 
 if (lockApp) {
   lockApp.addEventListener("click", () => {
@@ -4505,7 +4257,7 @@ if (quickSettingsButton && quickSettingsPanel) {
 }
 
 // ---------- Notices: new questions, new app version ----------
-const APP_VERSION = "2026-12-29-nav";
+const APP_VERSION = "2026-12-29-dash";
 
 function showNotice(id, message, actionLabel, onAction) {
   if (document.getElementById(id)) return;
