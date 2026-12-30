@@ -8,13 +8,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Daily Adventure">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <link rel="manifest" href="manifest.webmanifest?v=20261229-themes">
+    <link rel="manifest" href="manifest.webmanifest?v=20261229-stickers">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
-    <script>try{var t=localStorage.getItem("dailyAdventureTheme");if(t&&t!=="blue")document.documentElement.dataset.theme=t;}catch(e){}</script>
-    <link rel="stylesheet" href="styles.css?v=20261229-themes">
-    <link rel="stylesheet" href="polish.css?v=20261229-themes" data-ui-polish="production">
-    <link rel="stylesheet" href="refresh.css?v=20261229-themes">
+    <script>try{var t=localStorage.getItem("dailyAdventureTheme")||"trip",r=document.documentElement;if(t==="trip"){var v=JSON.parse(localStorage.getItem("dailyAdventureTripVars")||"null");if(v){for(var k in v)r.style.setProperty(k,v[k]);}}else if(t!=="blue")r.dataset.theme=t;}catch(e){}</script>
+    <link rel="stylesheet" href="styles.css?v=20261229-stickers">
+    <link rel="stylesheet" href="polish.css?v=20261229-stickers" data-ui-polish="production">
+    <link rel="stylesheet" href="refresh.css?v=20261229-stickers">
   </head>
   <body class="daily-page">
     <section class="pin-gate" id="pinGate" aria-labelledby="pin-title">
@@ -349,6 +349,15 @@
         </div>
       </section>
 
+      <section class="sticker-book" id="stickerBook" aria-labelledby="sticker-title">
+        <div class="section-heading">
+          <p class="eyebrow">Sticker book</p>
+          <h2 id="sticker-title">My stickers</h2>
+          <p id="stickerCount">0 of 12 stickers collected.</p>
+        </div>
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </section>
+
       <section class="calendar-panel" aria-labelledby="calendar-title">
         <div class="section-heading">
           <p class="eyebrow">Progress Calendar</p>
@@ -361,6 +370,6 @@
       <p class="app-version">Version: 2026-12-13-pitch</p>
     </main>
 
-    <script src="app.js?v=20261229-themes"></script>
+    <script src="app.js?v=20261229-stickers"></script>
   </body>
 </html>

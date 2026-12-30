@@ -69,7 +69,11 @@ This folder is ready to publish with GitHub Pages. Put every file in this folder
 
 ### Colour themes
 
-Zamaan can pick his colours with the round palette button next to the settings gear on the home screen. There are five themes: Adventure Blue (the original), Granola, Ocean, Sunset and Forest. The choice is saved on that phone and applies to every page. Themes only swap colour variables (`html[data-theme="..."]` in `refresh.css`), so layout, text size and contrast stay the same. To add a theme, add a colour block in `refresh.css` and an entry in `appThemes` in `app.js`.
+Zamaan can pick his colours with the round palette button next to the settings gear on the home screen. The default is **Today's trip**, which changes colour with each day's destination, matched by words in the day's name ("Venice", "Lemon", "Beach" and so on). Unknown names from new question sets fall back to a steady pick. The palettes and keywords are `tripPalettes` and `tripKeywords` in `app.js`. He can also pick a fixed theme: Adventure Blue (the original), Granola, Ocean, Sunset or Forest. The choice is saved on that phone and applies to every page. Themes only swap colour variables (`html[data-theme="..."]` in `refresh.css`), so layout, text size and contrast stay the same. To add a theme, add a colour block in `refresh.css` and an entry in `appThemes` in `app.js`.
+
+### Sticker book
+
+"My stickers" on the home screen (above the calendar) shows 12 stickers, such as First full day, 3/7/14 days in a row, Super week, Extra mile, Pitch Pro, Great talker and Traveller. Most are worked out from the day history, so earlier progress counts straight away. Talk Time and Pitch Practice use counters that start from this update. A "New sticker!" banner appears when he earns one. Stickers are saved on that phone. Edit `stickerList` and `isStickerMet` in `app.js` to change them.
 
 ### Pitch Practice
 
