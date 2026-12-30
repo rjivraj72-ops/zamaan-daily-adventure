@@ -233,7 +233,7 @@ textarea {
   border-radius: 22px;
   background:
     radial-gradient(circle at 100% 0%, rgba(242, 181, 58, 0.28), transparent 11rem),
-    linear-gradient(145deg, #1f4e9c 0%, #163a78 100%);
+    linear-gradient(145deg, var(--accent) 0%, var(--accent-strong) 100%);
   color: #fff;
   box-shadow: var(--shadow);
 }
@@ -1126,7 +1126,7 @@ body.a11y-high-contrast .notice-banner {
   margin: 8px 0 0;
   padding: 10px 12px;
   border-radius: 10px;
-  background: #eef3fb;
+  background: var(--accent-soft);
   color: #10231f;
   font-size: 1.02rem;
   font-weight: 700;
@@ -1255,7 +1255,7 @@ body.a11y-high-contrast .notice-banner {
   margin: 12px 0 0;
   padding: 12px 14px;
   border-radius: 10px;
-  background: #eef3fb;
+  background: var(--accent-soft);
   color: #10231f;
   font-size: 1rem;
   font-weight: 700;
@@ -1289,3 +1289,166 @@ body.a11y-high-contrast .notice-banner {
 .dash-refresh { display: contents; }
 .dash-refresh #loadParentView { grid-area: button; }
 .dash-refresh .dash-status { grid-area: status; text-align: left; }
+
+
+/* ---------- Themes (Zamaan picks with the Colours button) ----------
+   Each theme only swaps colour variables, so layout, text size and contrast stay the same.
+   Every accent keeps white text above 4.5:1 contrast. */
+html[data-theme="granola"] {
+  --bg: #fbf5ea; --surface-soft: #f5ead6; --surface-warm: #fff1d6; --line: #e6d6bb;
+  --ink: #2b1a0c; --muted: #6b5440;
+  --accent: #8a4b12; --accent-strong: #683508; --accent-soft: #f6e4c8;
+  --blue: #8a4b12; --blue-soft: #f8ecd8; --plum: #9a5a1e; --plum-soft: #f7ecdd;
+}
+
+html[data-theme="ocean"] {
+  --bg: #eef8f9; --surface-soft: #dff1f3; --line: #c8e2e5;
+  --ink: #0b2a2e; --muted: #48666a;
+  --accent: #006a75; --accent-strong: #004f58; --accent-soft: #d6eef1;
+  --blue: #006a75; --blue-soft: #dff1f3; --plum: #1c6f8c; --plum-soft: #e3f1f6;
+}
+
+html[data-theme="sunset"] {
+  --bg: #fff4f0; --surface-soft: #fde6de; --line: #f1d2c8;
+  --ink: #2e1016; --muted: #6e4a50;
+  --accent: #b0304a; --accent-strong: #87203a; --accent-soft: #fbe0e4;
+  --blue: #b0304a; --blue-soft: #fdebe5; --plum: #b2513a; --plum-soft: #fdebe5;
+}
+
+html[data-theme="forest"] {
+  --bg: #f1f7ef; --surface-soft: #e3efdf; --line: #cfe0c9;
+  --ink: #14260f; --muted: #4d6448;
+  --accent: #2e6b30; --accent-strong: #1f5022; --accent-soft: #dcecd8;
+  --blue: #2e6b30; --blue-soft: #e3efdf; --plum: #4f7a2a; --plum-soft: #ebf3e3;
+}
+
+.theme-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent-strong);
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.theme-button[aria-expanded="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.theme-picker {
+  margin-top: 14px;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.theme-picker-title {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.theme-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.theme-swatch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 12px;
+  border: 3px solid #d0d7de;
+  border-radius: 14px;
+  background: #fff;
+  color: #10231f;
+  font-size: 1.1rem;
+  font-weight: 900;
+  text-align: left;
+}
+
+.theme-swatch[aria-pressed="true"] {
+  border-color: #10231f;
+  box-shadow: 0 0 0 3px rgba(16, 35, 31, 0.15);
+}
+
+.theme-dot {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--swatch) 0 55%, var(--swatch-soft) 55% 100%);
+  border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.theme-swatch[aria-pressed="true"] .theme-dot::after {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 950;
+}
+
+/* Colours button: round icon next to the settings gear */
+.theme-button {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+.hero > div:first-child {
+  padding-right: 170px;
+}
+
+.hero > div:first-child .theme-picker {
+  margin-right: -170px;
+}
+
+/* Header controls: round buttons on top, level badge underneath */
+.learner-controls {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  width: 100px;
+  row-gap: 6px;
+}
+
+.learner-controls .level-badge {
+  order: 3;
+}
+
+.hero > div:first-child {
+  padding-right: 112px;
+}
+
+.hero > div:first-child .theme-picker {
+  margin-right: -112px;
+}
+
+/* Theme picker: all five in one row on wide / unfolded screens, tighter on narrow ones */
+@media (min-width: 600px) {
+  .theme-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .theme-swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (max-width: 380px) {
+  .theme-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .theme-swatch { gap: 8px; padding: 8px; font-size: 1rem; }
+  .theme-dot { width: 28px; height: 28px; }
+}

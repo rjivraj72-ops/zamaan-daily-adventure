@@ -8,12 +8,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Daily Adventure">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <link rel="manifest" href="manifest.webmanifest?v=20261229-dash">
+    <link rel="manifest" href="manifest.webmanifest?v=20261229-themes">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
-    <link rel="stylesheet" href="styles.css?v=20261229-dash">
-    <link rel="stylesheet" href="polish.css?v=20261229-dash" data-ui-polish="production">
-    <link rel="stylesheet" href="refresh.css?v=20261229-dash">
+    <script>try{var t=localStorage.getItem("dailyAdventureTheme");if(t&&t!=="blue")document.documentElement.dataset.theme=t;}catch(e){}</script>
+    <link rel="stylesheet" href="styles.css?v=20261229-themes">
+    <link rel="stylesheet" href="polish.css?v=20261229-themes" data-ui-polish="production">
+    <link rel="stylesheet" href="refresh.css?v=20261229-themes">
   </head>
   <body class="daily-page">
     <section class="pin-gate" id="pinGate" aria-labelledby="pin-title">
@@ -59,6 +60,9 @@
           <p class="intro">Four short activities, plus learning games for memory, sorting, patterns, and everyday choices.</p>
           <div class="learner-controls">
             <span class="level-badge" id="levelBadge">Level 2</span>
+            <button class="theme-button" id="themeButton" type="button" aria-expanded="false" aria-controls="themePicker" aria-label="Pick your colours">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>
+            </button>
             <div class="quick-settings-wrap">
               <button class="quick-settings-button" id="quickSettingsButton" type="button" aria-expanded="false" aria-controls="quickSettings" aria-label="Quick settings">
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm8.4-2.7-.1-.8.1-.8 1.7-1.3a.5.5 0 0 0 .1-.6l-1.6-2.8a.5.5 0 0 0-.6-.2l-2 .8a7 7 0 0 0-1.4-.8l-.3-2.1a.5.5 0 0 0-.5-.4h-3.2a.5.5 0 0 0-.5.4l-.3 2.1c-.5.2-1 .5-1.4.8l-2-.8a.5.5 0 0 0-.6.2L4.2 9.9a.5.5 0 0 0 .1.6l1.7 1.3-.1.8.1.8-1.7 1.3a.5.5 0 0 0-.1.6l1.6 2.8c.1.2.4.3.6.2l2-.8c.4.3.9.6 1.4.8l.3 2.1c0 .2.3.4.5.4h3.2c.2 0 .5-.2.5-.4l.3-2.1c.5-.2 1-.5 1.4-.8l2 .8c.2.1.5 0 .6-.2l1.6-2.8a.5.5 0 0 0-.1-.6l-1.7-1.3Z"/></svg>
@@ -71,6 +75,10 @@
                 </label>
               </div>
             </div>
+          </div>
+          <div class="theme-picker" id="themePicker" role="group" aria-labelledby="themePickerTitle" hidden>
+            <p class="theme-picker-title" id="themePickerTitle">Pick your colours</p>
+            <div class="theme-swatches" id="themeSwatches"></div>
           </div>
         </div>
         <div class="today-card" aria-label="Today's progress">
@@ -353,6 +361,6 @@
       <p class="app-version">Version: 2026-12-13-pitch</p>
     </main>
 
-    <script src="app.js?v=20261229-dash"></script>
+    <script src="app.js?v=20261229-themes"></script>
   </body>
 </html>

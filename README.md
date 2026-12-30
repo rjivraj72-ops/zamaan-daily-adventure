@@ -67,6 +67,10 @@ This folder is ready to publish with GitHub Pages. Put every file in this folder
 - **Fresh questions banner:** shown once whenever a new question set (a new `version` in `question-bank.json`) loads for the first time.
 - **Conversation Coach clips:** topic clips such as `coach-paris-1.mp3` play when they exist and fall back to the general coach line when they don't. Scripts for new clips are in `elevenlabs-new-coach-lines.txt`.
 
+### Colour themes
+
+Zamaan can pick his colours with the round palette button next to the settings gear on the home screen. There are five themes: Adventure Blue (the original), Granola, Ocean, Sunset and Forest. The choice is saved on that phone and applies to every page. Themes only swap colour variables (`html[data-theme="..."]` in `refresh.css`), so layout, text size and contrast stay the same. To add a theme, add a colour block in `refresh.css` and an entry in `appThemes` in `app.js`.
+
 ### Pitch Practice
 
 The last Extra Path step helps Zamaan practise a 2-3 minute pitch for The Granola Kid. The pitch is cut from his own story and keeps his own words. The only added line is the closing ask: "Would you like to try some granola?"

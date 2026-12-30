@@ -4228,6 +4228,66 @@ if (resumeButtonEl) {
 }
 
 // ---------- Quick settings ----------
+// ---------- Colour themes ----------
+// Zamaan picks one with the Colours button on the home screen. Saved on this phone.
+const appThemes = [
+  { id: "blue", label: "Adventure Blue", color: "#1f4e9c", soft: "#e2ebf9" },
+  { id: "granola", label: "Granola", color: "#8a4b12", soft: "#f6e4c8" },
+  { id: "ocean", label: "Ocean", color: "#006a75", soft: "#d6eef1" },
+  { id: "sunset", label: "Sunset", color: "#b0304a", soft: "#fbe0e4" },
+  { id: "forest", label: "Forest", color: "#2e6b30", soft: "#dcecd8" }
+];
+
+function getAppTheme() {
+  const saved = localStorage.getItem("dailyAdventureTheme");
+  return appThemes.some((theme) => theme.id === saved) ? saved : "blue";
+}
+
+function applyAppTheme(themeId) {
+  const theme = appThemes.find((item) => item.id === themeId) || appThemes[0];
+  if (theme.id === "blue") {
+    delete document.documentElement.dataset.theme;
+  } else {
+    document.documentElement.dataset.theme = theme.id;
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme.color);
+}
+
+function renderThemeSwatches() {
+  const holder = document.querySelector("#themeSwatches");
+  if (!holder) return;
+  const current = getAppTheme();
+  holder.innerHTML = appThemes.map((theme) => `
+    <button class="theme-swatch" type="button" data-theme-choice="${theme.id}" aria-pressed="${theme.id === current}" style="--swatch:${theme.color};--swatch-soft:${theme.soft}">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span>${escapeHtml(theme.label)}</span>
+    </button>`).join("");
+}
+
+applyAppTheme(getAppTheme());
+
+const themeButton = document.querySelector("#themeButton");
+const themePicker = document.querySelector("#themePicker");
+if (themeButton && themePicker) {
+  renderThemeSwatches();
+  themeButton.addEventListener("click", () => {
+    const open = themePicker.hidden;
+    themePicker.hidden = !open;
+    themeButton.setAttribute("aria-expanded", String(open));
+  });
+  themePicker.addEventListener("click", (event) => {
+    const choice = event.target.closest("[data-theme-choice]");
+    if (!choice) return;
+    localStorage.setItem("dailyAdventureTheme", choice.dataset.themeChoice);
+    applyAppTheme(choice.dataset.themeChoice);
+    renderThemeSwatches();
+    const label = appThemes.find((theme) => theme.id === choice.dataset.themeChoice)?.label || "New";
+    const title = document.querySelector("#themePickerTitle");
+    if (title) title.textContent = `${label} colours on!`;
+  });
+}
+
 const quickSettingsButton = document.querySelector("#quickSettingsButton");
 const quickSettingsPanel = document.querySelector("#quickSettings");
 if (quickSettingsButton && quickSettingsPanel) {
@@ -4257,7 +4317,7 @@ if (quickSettingsButton && quickSettingsPanel) {
 }
 
 // ---------- Notices: new questions, new app version ----------
-const APP_VERSION = "2026-12-29-dash";
+const APP_VERSION = "2026-12-29-themes";
 
 function showNotice(id, message, actionLabel, onAction) {
   if (document.getElementById(id)) return;
