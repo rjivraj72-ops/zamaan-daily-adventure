@@ -1271,7 +1271,7 @@ audio[data-voice-prompt],
   display: block;
   width: 0;
   height: 100%;
-  background: #2e6fb4;
+  background: var(--accent);
   transition: width 0.25s linear, background 0.3s;
 }
 
@@ -1311,7 +1311,7 @@ body.a11y-large-text .pitch-coach { font-size: 1.4rem; }
 }
 
 .mini-game.pitch-card .coach-bubble-user {
-  background: #1450b8;
+  background: var(--accent);
 }
 
 .mini-game.pitch-card .coach-bubble-user p,
