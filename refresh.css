@@ -1443,12 +1443,121 @@ html[data-theme="forest"] {
   .theme-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (min-width: 900px) {
-  .theme-swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-}
+
 
 @media (max-width: 380px) {
   .theme-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .theme-swatch { gap: 8px; padding: 8px; font-size: 1rem; }
   .theme-dot { width: 28px; height: 28px; }
+}
+
+
+/* Today's trip swatch spans the full row so it reads as the main option */
+.theme-swatch-trip {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Sticker book ---------- */
+.sticker-book {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.sticker-book h2 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.sticker-book #stickerCount {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (min-width: 600px) {
+  .sticker-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .sticker-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+.sticker {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 6px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.sticker-face {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.sticker strong {
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.sticker small {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sticker.earned {
+  background: var(--accent-soft);
+}
+
+.sticker.earned .sticker-face {
+  border: 4px solid var(--accent);
+  background: #fff;
+  box-shadow: 0 4px 0 var(--accent-strong);
+}
+
+.sticker.locked {
+  background: #f4f5f6;
+}
+
+.sticker.locked .sticker-face {
+  border: 3px dashed #9aa3ab;
+  background: #fff;
+  color: #6b747c;
+  font-size: 1.8rem;
+  font-weight: 950;
+}
+
+.sticker.locked strong {
+  color: #3d464e;
+}
+
+.sticker.locked small {
+  color: #4d565e;
+}
+
+@media (max-width: 380px) {
+  .sticker-grid { gap: 8px; }
+  .sticker-face { width: 58px; height: 58px; font-size: 1.9rem; }
 }

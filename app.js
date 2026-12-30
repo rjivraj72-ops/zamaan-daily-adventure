@@ -2121,6 +2121,8 @@ function completeRound(id, message, detail = {}) {
     completeSection(id);
   }
 
+  if (id === "talk") bumpStickerCounter("talk");
+
   addActivityLog({
     section: id,
     round: roundNumber,
@@ -2169,7 +2171,7 @@ function updateGreeting() {
   }
   const intro = document.querySelector(".intro");
   if (intro) {
-    intro.textContent = `Day ${activeDayNumber} of ${activeCycleLength}: ${todayPlan.name}. Four short sections, then extra games.`;
+    intro.textContent = `${getTodayTripPalette().emoji} Day ${activeDayNumber} of ${activeCycleLength}: ${todayPlan.name}. Four short sections, then extra games.`;
   }
   if (nameInput) {
     nameInput.value = state.name;
@@ -2860,6 +2862,10 @@ function completeExtraGame(id, message = "Nice work. The next extra activity is 
   if (!progress.includes(id)) {
     progress.push(id);
     saveExtraProgress(progress);
+    if (areExtraGamesComplete()) {
+      bumpStickerCounter("extrasDays");
+      checkStickers();
+    }
   }
 
   window.setTimeout(() => {
@@ -3248,6 +3254,8 @@ function attachPitchHandlers() {
       }
 
       if (action === "read-done") {
+        bumpStickerCounter("pitchPractice");
+        checkStickers();
         logLearningAttempt("Pitch Practice", "Read my story", "Read my story", "Read story", "My story", true, {
           card: "Read my story"
         });
@@ -3278,6 +3286,8 @@ function attachPitchHandlers() {
       }
 
       if (action === "part-done") {
+        bumpStickerCounter("pitchPractice");
+        checkStickers();
         if (pitchSession.isRecording) await stopPitchRecording();
         const part = getTodayPitchPart();
         logLearningAttempt("Pitch Practice", part.title, part.coach, "Practised pitch part", part.lines.join(" "), true, {
@@ -3309,6 +3319,8 @@ function attachPitchHandlers() {
         logLearningAttempt("Pitch Practice", "Full pitch", "Say the whole Granola Kid pitch", `Finished in ${formatPitchTime(pitchSession.finalSeconds)}`, "2:00 to 3:00", pitchSession.finalSeconds >= 60, {
           card: "Full pitch"
         });
+        bumpStickerCounter("pitchFull");
+        checkStickers();
         pitchSession.phase = "meeting";
         pitchSession.questionIndex = 0;
         renderMiniGames();
@@ -3510,6 +3522,7 @@ function updateHistory() {
   saveHistory();
   renderCalendar();
   renderResume();
+  checkStickers();
 }
 
 function renderCalendar() {
@@ -4228,9 +4241,219 @@ if (resumeButtonEl) {
 }
 
 // ---------- Quick settings ----------
+// ---------- Sticker book ----------
+// Stickers are saved on this phone. Most are worked out from the day history, so stickers he
+// has already earned appear straight away. Talk Time and Pitch Practice use small counters.
+const stickerList = [
+  { id: "first-day", emoji: "🌟", title: "First full day", how: "Finish all 12 rounds in one day." },
+  { id: "streak-3", emoji: "🔥", title: "3 days in a row", how: "Finish 3 days in a row." },
+  { id: "streak-7", emoji: "🏅", title: "7 days in a row", how: "Finish 7 days in a row." },
+  { id: "streak-14", emoji: "🌍", title: "14 days in a row", how: "Finish 14 days in a row." },
+  { id: "week-5", emoji: "📅", title: "Super week", how: "Finish 5 days in one week." },
+  { id: "extras", emoji: "✨", title: "Extra mile", how: "Finish all the extra games in one day." },
+  { id: "pitch-first", emoji: "🎤", title: "First pitch practice", how: "Practise your Granola Kid pitch." },
+  { id: "pitch-pro", emoji: "🏆", title: "Pitch Pro", how: "Say your whole pitch with the timer." },
+  { id: "talk-10", emoji: "💬", title: "Great talker", how: "Answer 10 Talk Time questions." },
+  { id: "feelings-7", emoji: "😊", title: "Feelings check", how: "Pick how you feel on 7 days." },
+  { id: "trips-5", emoji: "🧳", title: "Traveller", how: "Finish 5 different trip days." },
+  { id: "trips-10", emoji: "🗺️", title: "World explorer", how: "Finish 10 different trip days." }
+];
+
+function getStickerStore() {
+  const stored = safeParseJSON(localStorage.getItem("dailyAdventureStickers"), {});
+  return {
+    earned: stored.earned && typeof stored.earned === "object" ? stored.earned : {},
+    counters: stored.counters && typeof stored.counters === "object" ? stored.counters : {}
+  };
+}
+
+function saveStickerStore(store) {
+  try { localStorage.setItem("dailyAdventureStickers", JSON.stringify(store)); } catch (error) { /* ignore */ }
+}
+
+function bumpStickerCounter(name, amount = 1) {
+  const store = getStickerStore();
+  store.counters[name] = (Number(store.counters[name]) || 0) + amount;
+  saveStickerStore(store);
+}
+
+function getStickerStats() {
+  const days = history.days || {};
+  const keys = Object.keys(days).sort();
+  const completedKeys = keys.filter((key) => days[key]?.completed);
+  let longest = 0;
+  let run = 0;
+  let previous = null;
+  completedKeys.forEach((key) => {
+    const date = new Date(`${key}T12:00:00`);
+    run = previous && Math.round((date - previous) / 86400000) === 1 ? run + 1 : 1;
+    longest = Math.max(longest, run);
+    previous = date;
+  });
+  let bestWeek = 0;
+  completedKeys.forEach((key) => {
+    const start = new Date(`${key}T12:00:00`);
+    const end = new Date(start);
+    end.setDate(end.getDate() + 6);
+    const count = completedKeys.filter((other) => {
+      const date = new Date(`${other}T12:00:00`);
+      return date >= start && date <= end;
+    }).length;
+    bestWeek = Math.max(bestWeek, count);
+  });
+  const trips = new Set(completedKeys.map((key) => String(days[key].plan || "").split(" · ")[0]).filter(Boolean));
+  const moods = keys.filter((key) => days[key]?.mood).length;
+  const store = getStickerStore();
+  return {
+    completed: completedKeys.length,
+    longestStreak: longest,
+    bestWeek,
+    trips: trips.size,
+    moods,
+    talk: Number(store.counters.talk) || 0,
+    pitchPractice: Number(store.counters.pitchPractice) || 0,
+    pitchFull: Number(store.counters.pitchFull) || 0,
+    extrasDays: Number(store.counters.extrasDays) || 0
+  };
+}
+
+function isStickerMet(id, stats) {
+  switch (id) {
+    case "first-day": return stats.completed >= 1;
+    case "streak-3": return stats.longestStreak >= 3;
+    case "streak-7": return stats.longestStreak >= 7;
+    case "streak-14": return stats.longestStreak >= 14;
+    case "week-5": return stats.bestWeek >= 5;
+    case "extras": return stats.extrasDays >= 1;
+    case "pitch-first": return stats.pitchPractice >= 1 || stats.pitchFull >= 1;
+    case "pitch-pro": return stats.pitchFull >= 1;
+    case "talk-10": return stats.talk >= 10;
+    case "feelings-7": return stats.moods >= 7;
+    case "trips-5": return stats.trips >= 5;
+    case "trips-10": return stats.trips >= 10;
+    default: return false;
+  }
+}
+
+function checkStickers() {
+  const store = getStickerStore();
+  const stats = getStickerStats();
+  const fresh = stickerList.filter((sticker) => !store.earned[sticker.id] && isStickerMet(sticker.id, stats));
+  if (!fresh.length) return;
+  const now = new Date().toISOString();
+  fresh.forEach((sticker) => { store.earned[sticker.id] = now; });
+  saveStickerStore(store);
+  renderStickerBook();
+  if (!hasDailyPage) return;
+  const first = fresh[0];
+  const more = fresh.length > 1 ? ` and ${fresh.length - 1} more` : "";
+  const existing = document.getElementById("stickerNotice");
+  if (existing) existing.remove();
+  const show = (triesLeft) => {
+    // Wait for any other banner (such as "Fresh questions") to be dismissed first.
+    if (document.querySelector(".notice-banner") && triesLeft > 0) {
+      window.setTimeout(() => show(triesLeft - 1), 1000);
+      return;
+    }
+    showNotice("stickerNotice", `New sticker! ${first.emoji} ${first.title}${more}`, "See it", () => {
+      document.querySelector("#stickerBook")?.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+    });
+  };
+  show(120);
+}
+
+function renderStickerBook() {
+  const grid = document.querySelector("#stickerGrid");
+  if (!grid) return;
+  const store = getStickerStore();
+  const earnedCount = stickerList.filter((sticker) => store.earned[sticker.id]).length;
+  const count = document.querySelector("#stickerCount");
+  if (count) count.textContent = `${earnedCount} of ${stickerList.length} stickers collected.`;
+  const dateFormat = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
+  grid.innerHTML = stickerList.map((sticker) => {
+    const earnedAt = store.earned[sticker.id];
+    if (earnedAt) {
+      return `
+        <article class="sticker earned">
+          <span class="sticker-face" aria-hidden="true">${sticker.emoji}</span>
+          <strong>${escapeHtml(sticker.title)}</strong>
+          <small>${escapeHtml(dateFormat.format(new Date(earnedAt)))}</small>
+        </article>`;
+    }
+    return `
+      <article class="sticker locked">
+        <span class="sticker-face" aria-hidden="true">?</span>
+        <strong>${escapeHtml(sticker.title)}</strong>
+        <small>${escapeHtml(sticker.how)}</small>
+      </article>`;
+  }).join("");
+}
+
+// ---------- Trip colours ----------
+// "Today's trip" colours follow the day's name, using words in it such as "Venice" or "Lemon".
+// New question sets bring new day names, so unknown names fall back to a steady pick from the
+// general palettes. Every accent keeps white text above 4.5:1 contrast.
+const tripPalettes = {
+  paris: { emoji: "🗼", accent: "#6b3fa0", strong: "#4e2a7a", soft: "#ece3f7", bg: "#f6f1fb", line: "#e0d3ef", ink: "#1f1430", muted: "#5d4d70" },
+  venice: { emoji: "🚤", accent: "#0b5d8c", strong: "#07456a", soft: "#dcebf5", bg: "#eef6fb", line: "#cddfec", ink: "#0b2233", muted: "#486275" },
+  sorrento: { emoji: "🍋", accent: "#5c6b0f", strong: "#434f08", soft: "#f2f2c4", bg: "#fbfbe9", line: "#e4e4b8", ink: "#232a05", muted: "#5b6236" },
+  lisbon: { emoji: "🚋", accent: "#1d4f91", strong: "#143a6d", soft: "#fff0bf", bg: "#fff9e8", line: "#efe2b5", ink: "#13213a", muted: "#5a5a48" },
+  algarve: { emoji: "🏖️", accent: "#a84a0c", strong: "#7f3707", soft: "#fde3cc", bg: "#fff5ec", line: "#f2d8c2", ink: "#2f1606", muted: "#6d5040" },
+  sales: { emoji: "⭐", accent: "#8a4b12", strong: "#683508", soft: "#f6e4c8", bg: "#fbf5ea", line: "#e6d6bb", ink: "#2b1a0c", muted: "#6b5440" },
+  barcelona: { emoji: "🌞", accent: "#b3261e", strong: "#8a1a14", soft: "#fde2df", bg: "#fff4f2", line: "#f2d3cf", ink: "#2e0f0c", muted: "#6e4a46" },
+  ocean: { emoji: "🌊", accent: "#006a75", strong: "#004f58", soft: "#d6eef1", bg: "#eef8f9", line: "#c8e2e5", ink: "#0b2a2e", muted: "#48666a" },
+  forest: { emoji: "🌲", accent: "#2e6b30", strong: "#1f5022", soft: "#dcecd8", bg: "#f1f7ef", line: "#cfe0c9", ink: "#14260f", muted: "#4d6448" },
+  sunset: { emoji: "🌅", accent: "#b0304a", strong: "#87203a", soft: "#fbe0e4", bg: "#fff4f0", line: "#f1d2c8", ink: "#2e1016", muted: "#6e4a50" }
+};
+
+const tripKeywords = [
+  ["paris", "paris"], ["eiffel", "paris"], ["venice", "venice"], ["canal", "venice"], ["sorrento", "sorrento"],
+  ["lemon", "sorrento"], ["italy", "sorrento"], ["lisbon", "lisbon"], ["tram", "lisbon"], ["algarve", "algarve"],
+  ["beach", "algarve"], ["sales", "sales"], ["granola", "sales"], ["business", "sales"], ["shopping", "sales"],
+  ["barcelona", "barcelona"], ["spain", "barcelona"], ["monaco", "sunset"], ["kitchen", "sunset"], ["friend", "sunset"],
+  ["weather", "venice"], ["water", "venice"], ["exercise", "forest"], ["healthy", "forest"], ["hobbies", "forest"],
+  ["feeling", "paris"], ["safety", "algarve"], ["morning", "lisbon"], ["time", "ocean"], ["community", "ocean"]
+];
+
+function getTripPaletteKey(dayName) {
+  const name = String(dayName || "").toLowerCase();
+  const match = tripKeywords.find(([word]) => name.includes(word));
+  if (match) return match[1];
+  const fallback = ["ocean", "forest", "sunset", "paris", "venice"];
+  let hash = 0;
+  for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return fallback[hash % fallback.length];
+}
+
+function getTodayTripPalette() {
+  return tripPalettes[getTripPaletteKey(todayPlan?.name)];
+}
+
+function getTripCssVars(palette) {
+  return {
+    "--bg": palette.bg, "--surface-soft": palette.soft, "--line": palette.line,
+    "--ink": palette.ink, "--muted": palette.muted,
+    "--accent": palette.accent, "--accent-strong": palette.strong, "--accent-soft": palette.soft,
+    "--blue": palette.accent, "--blue-soft": palette.soft, "--plum": palette.strong, "--plum-soft": palette.soft
+  };
+}
+
+function setTripCssVars(enabled) {
+  const root = document.documentElement;
+  const vars = getTripCssVars(getTodayTripPalette());
+  Object.keys(vars).forEach((name) => {
+    if (enabled) root.style.setProperty(name, vars[name]);
+    else root.style.removeProperty(name);
+  });
+  if (enabled) {
+    try { localStorage.setItem("dailyAdventureTripVars", JSON.stringify(vars)); } catch (error) { /* ignore */ }
+  }
+}
+
 // ---------- Colour themes ----------
 // Zamaan picks one with the Colours button on the home screen. Saved on this phone.
 const appThemes = [
+  { id: "trip", label: "Today's trip", color: "", soft: "" },
   { id: "blue", label: "Adventure Blue", color: "#1f4e9c", soft: "#e2ebf9" },
   { id: "granola", label: "Granola", color: "#8a4b12", soft: "#f6e4c8" },
   { id: "ocean", label: "Ocean", color: "#006a75", soft: "#d6eef1" },
@@ -4240,29 +4463,37 @@ const appThemes = [
 
 function getAppTheme() {
   const saved = localStorage.getItem("dailyAdventureTheme");
-  return appThemes.some((theme) => theme.id === saved) ? saved : "blue";
+  return appThemes.some((theme) => theme.id === saved) ? saved : "trip";
 }
 
 function applyAppTheme(themeId) {
   const theme = appThemes.find((item) => item.id === themeId) || appThemes[0];
-  if (theme.id === "blue") {
+  const isTrip = theme.id === "trip";
+  setTripCssVars(isTrip);
+  if (theme.id === "blue" || isTrip) {
     delete document.documentElement.dataset.theme;
   } else {
     document.documentElement.dataset.theme = theme.id;
   }
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme.color);
+  if (meta) meta.setAttribute("content", isTrip ? getTodayTripPalette().accent : theme.color);
 }
 
 function renderThemeSwatches() {
   const holder = document.querySelector("#themeSwatches");
   if (!holder) return;
   const current = getAppTheme();
-  holder.innerHTML = appThemes.map((theme) => `
-    <button class="theme-swatch" type="button" data-theme-choice="${theme.id}" aria-pressed="${theme.id === current}" style="--swatch:${theme.color};--swatch-soft:${theme.soft}">
+  const trip = getTodayTripPalette();
+  holder.innerHTML = appThemes.map((theme) => {
+    const color = theme.id === "trip" ? trip.accent : theme.color;
+    const soft = theme.id === "trip" ? trip.soft : theme.soft;
+    const label = theme.id === "trip" ? `${trip.emoji} Today's trip` : theme.label;
+    return `
+    <button class="theme-swatch${theme.id === "trip" ? " theme-swatch-trip" : ""}" type="button" data-theme-choice="${theme.id}" aria-pressed="${theme.id === current}" style="--swatch:${color};--swatch-soft:${soft}">
       <span class="theme-dot" aria-hidden="true"></span>
-      <span>${escapeHtml(theme.label)}</span>
-    </button>`).join("");
+      <span>${escapeHtml(label)}</span>
+    </button>`;
+  }).join("");
 }
 
 applyAppTheme(getAppTheme());
@@ -4282,9 +4513,12 @@ if (themeButton && themePicker) {
     localStorage.setItem("dailyAdventureTheme", choice.dataset.themeChoice);
     applyAppTheme(choice.dataset.themeChoice);
     renderThemeSwatches();
-    const label = appThemes.find((theme) => theme.id === choice.dataset.themeChoice)?.label || "New";
     const title = document.querySelector("#themePickerTitle");
-    if (title) title.textContent = `${label} colours on!`;
+    if (title) {
+      title.textContent = choice.dataset.themeChoice === "trip"
+        ? "Trip colours on! They change with each day's trip."
+        : `${appThemes.find((theme) => theme.id === choice.dataset.themeChoice)?.label || "New"} colours on!`;
+    }
   });
 }
 
@@ -4317,7 +4551,7 @@ if (quickSettingsButton && quickSettingsPanel) {
 }
 
 // ---------- Notices: new questions, new app version ----------
-const APP_VERSION = "2026-12-29-themes";
+const APP_VERSION = "2026-12-29-stickers";
 
 function showNotice(id, message, actionLabel, onAction) {
   if (document.getElementById(id)) return;
@@ -4395,6 +4629,8 @@ if (hasDailyPage) {
 }
 renderCaregiverReport();
 showNewQuestionsNotice();
+renderStickerBook();
+window.setTimeout(checkStickers, 1200);
 
 if (loadParentView) {
   const { url, familyCode } = getSyncConfig();
